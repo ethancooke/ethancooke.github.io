@@ -156,15 +156,8 @@ dialog.onkeydown = (event) => {
 document.querySelectorAll('[data-dialog]').forEach((button) => {
   button.onclick = () => {
     const target = document.getElementById(button.dataset.dialog)
-    target.querySelector('.selected-entry')?.classList.remove('selected-entry')
     target.showModal()
     target.scrollTop = 0
-    if (button.dataset.entry) {
-      const entry = document.getElementById(button.dataset.entry)
-      entry.classList.add('selected-entry')
-      entry.focus({ preventScroll: true })
-      target.scrollTop = entry.offsetTop - target.querySelector('.toolbar').offsetHeight - 20
-    }
   }
 })
 document.querySelectorAll('dialog').forEach((modal) => {
@@ -181,7 +174,6 @@ document.querySelectorAll('dialog').forEach((modal) => {
       modal.close()
   }
 })
-document.querySelector('#print').onclick = () => window.print()
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
