@@ -299,13 +299,30 @@
                 C522 468 334 494 352 369
                 C409 403 432 378 485 403 C556 433 612 365 689 399
                 S769 433 825 417 Q871 404 946 426 T1077 428 L1110 422
-                C1190 408 1252 482 1330 430 Q1370 397 1431 389"
+                C1190 408 1252 482 1330 430 Q1370 397 1431 389
+                C1477 382 1518 399 1544 378
+                C1570 356 1542 332 1615 316 S1707 270 1622 251
+                C1547 235 1538 223 1627 207"
               />
+              <linearGradient
+                id="overland-fade"
+                gradientUnits="userSpaceOnUse"
+                x1="0" y1="369" x2="0" y2="207"
+              >
+                <stop offset="0" stop-color="currentColor" />
+                <stop offset="0.6" stop-color="currentColor" stop-opacity="0.55" />
+                <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
               <mask id="overland-ink">
                 <use href="#overland" class="ink" />
               </mask>
             </defs>
-            <use href="#overland" class="road" mask="url(#overland-ink)" />
+            <use
+              href="#overland"
+              class="road"
+              stroke="url(#overland-fade)"
+              mask="url(#overland-ink)"
+            />
           </svg>
           <svg class="trail portrait" aria-hidden="true" viewBox="0 0 866 1817">
             <defs>
@@ -315,13 +332,29 @@
                 C135 459 259 482 349 485 S577 530 586 602
                 C590 700 453 718 374 745 S218 830 216 898
                 C222 1004 371 954 406 1060 Q416 1139 518 1168 T635 1278
-                C632 1388 260 1375 260 1506"
+                C632 1388 356 1385 356 1506
+                C355 1558 407 1574 458 1592
+                C494 1605 527 1614 560 1641"
               />
+              <linearGradient
+                id="valley-fade"
+                gradientUnits="userSpaceOnUse"
+                x1="0" y1="1592" x2="0" y2="1641"
+              >
+                <stop offset="0" stop-color="currentColor" />
+                <stop offset="0.6" stop-color="currentColor" stop-opacity="0.55" />
+                <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
               <mask id="valley-ink">
                 <use href="#valley" class="ink" />
               </mask>
             </defs>
-            <use href="#valley" class="road" mask="url(#valley-ink)" />
+            <use
+              href="#valley"
+              class="road"
+              stroke="url(#valley-fade)"
+              mask="url(#valley-ink)"
+            />
           </svg>
           <button
             class="stop college"
@@ -330,7 +363,7 @@
             aria-haspopup="dialog"
           >
             <span class="pin" aria-hidden="true"></span>
-            <span class="map-label"><b>2008</b>Algonquin College</span>
+            <span class="map-label">Algonquin College</span>
           </button>
           <button
             class="stop graduation"
@@ -339,7 +372,7 @@
             aria-haspopup="dialog"
           >
             <span class="pin" aria-hidden="true"></span>
-            <span class="map-label"><b>2010</b>Graduated</span>
+            <span class="map-label"><b>Graduated</b>Computer Programming</span>
           </button>
           <button
             class="stop early"
@@ -348,22 +381,47 @@
             aria-haspopup="dialog"
           >
             <span class="pin" aria-hidden="true"></span>
-            <span class="map-label"><b>2011 – 2016</b>Earlier Years In QA</span>
+            <span class="map-label"><b>2011–2016</b>Earlier Years in QA</span>
           </button>
           <button class="stop aviation" data-dialog="resume" data-entry="ifs" aria-haspopup="dialog">
             <span class="pin" aria-hidden="true"></span>
-            <span class="map-label"><b>2016 – 2019</b>IFS / Mxi Technologies</span>
+            <span class="map-label"><b>2016</b>IFS / Mxi Technologies</span>
           </button>
           <button
-            class="stop streaming"
+            class="stop youi"
+            data-dialog="resume"
+            data-entry="youi-warnermedia"
+            aria-haspopup="dialog"
+          >
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"><b>2019</b>You.i TV</span>
+          </button>
+          <button
+            class="stop warnermedia"
+            data-dialog="resume"
+            data-entry="youi-warnermedia"
+            aria-haspopup="dialog"
+          >
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"><b>2021</b>WarnerMedia</span>
+          </button>
+          <button
+            class="stop discovery"
             data-dialog="resume"
             data-entry="streaming"
             aria-haspopup="dialog"
           >
             <span class="pin" aria-hidden="true"></span>
-            <span class="map-label"
-              ><b>2019 – 2026</b>You.i TV → WarnerMedia →<br />Warner Bros. Discovery → Skydance</span
-            >
+            <span class="map-label"><b>2022</b>Warner Bros. Discovery</span>
+          </button>
+          <button
+            class="stop skydance"
+            data-dialog="resume"
+            data-entry="streaming"
+            aria-haspopup="dialog"
+          >
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"><b>2026</b>Skydance</span>
           </button>
         </div>
         <button class="button" data-dialog="resume" aria-haspopup="dialog">
@@ -455,7 +513,7 @@
           As tech lead, I guided our fellowship in forging build and release tools for HBO Max and
           discovery+.
         </p>
-        <h4>
+        <h4 id="youi-warnermedia" tabindex="-1">
           <span>Software Developer · You.i TV / WarnerMedia</span>
           <span>2019–2022</span>
         </h4>

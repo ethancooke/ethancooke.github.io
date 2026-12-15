@@ -637,12 +637,12 @@ article .text-link::after {
 }
 @media (prefers-reduced-motion: no-preference) {
   .journey.arrived .ink {
-    stroke-dasharray: 2300;
+    stroke-dasharray: 2600;
     animation: trace 3.6s ease-out both;
   }
   @keyframes trace {
     from {
-      stroke-dashoffset: 2300;
+      stroke-dashoffset: 2600;
     }
     to {
       stroke-dashoffset: 0;
@@ -688,7 +688,7 @@ article .text-link::after {
     0 0 0 1.6px var(--trail),
     0 2px 5px #44281273;
 }
-.streaming .pin::before {
+.skydance .pin::before {
   box-shadow:
     0 0 0 2px var(--trail),
     0 0 0 5px #ffecbb,
@@ -737,35 +737,57 @@ article .text-link::after {
   --x: 22.37;
   --y: 91.56;
   --lx: 34;
-  --ly: 89.5;
+  --ly: 91;
   --w: 19cqw;
 }
 .graduation {
   --x: 28.1;
   --y: 66.63;
-  --lx: 36;
-  --ly: 66;
-  --w: 14cqw;
+  --lx: 37;
+  --ly: 66.5;
+  --w: 13.5cqw;
 }
 .early {
   --x: 18.31;
   --y: 45.11;
-  --lx: 24;
-  --ly: 31;
-  --w: 23cqw;
+  --lx: 15;
+  --ly: 31.5;
+  --w: 18cqw;
 }
 .aviation {
+  --x: 34;
+  --y: 47.65;
+  --lx: 35;
+  --ly: 30;
+  --w: 21cqw;
+}
+.youi {
+  --x: 46;
+  --y: 50.65;
+  --lx: 49.5;
+  --ly: 65;
+  --w: 10cqw;
+}
+.warnermedia {
   --x: 57.75;
   --y: 51.59;
   --lx: 57.5;
-  --ly: 39.5;
+  --ly: 37;
+  --w: 16cqw;
 }
-.streaming {
-  --x: 74.45;
-  --y: 47.55;
-  --lx: 72;
-  --ly: 65;
-  --w: 34cqw;
+.discovery {
+  --x: 69.2;
+  --y: 52.56;
+  --lx: 68.5;
+  --ly: 68;
+  --w: 24cqw;
+}
+.skydance {
+  --x: 80.33;
+  --y: 46.21;
+  --lx: 74;
+  --ly: 33.5;
+  --w: 14cqw;
 }
 @media (max-width: 760px) {
   .journey {
@@ -800,35 +822,53 @@ article .text-link::after {
     --w: 58cqw;
   }
   .graduation {
-    --x: 67.67;
-    --y: 33.13;
-    --lx: 32;
-    --ly: 34;
-    --w: 61cqw;
-  }
-  .early {
-    --x: 24.94;
-    --y: 49.42;
-    --lx: 59;
-    --ly: 48;
-    --w: 60cqw;
-  }
-  .aviation {
-    --x: 73.33;
-    --y: 70.34;
-    --lx: 35;
-    --ly: 69;
-    --w: 67cqw;
-  }
-  .streaming {
-    --x: 30.02;
-    --y: 82.88;
-    --lx: 66;
-    --ly: 82;
+    --x: 14.55;
+    --y: 21.79;
+    --lx: 54;
+    --ly: 20;
     --w: 62cqw;
   }
-  .streaming .map-label {
-    font-size: clamp(14px, 4.8cqw, 22px);
+  .early {
+    --x: 67.67;
+    --y: 33.13;
+    --lx: 34;
+    --ly: 34;
+    --w: 55cqw;
+  }
+  .aviation {
+    --x: 24.94;
+    --y: 49.42;
+    --lx: 64;
+    --ly: 47;
+    --w: 65cqw;
+  }
+  .youi {
+    --x: 46.88;
+    --y: 58.34;
+    --lx: 69;
+    --ly: 56;
+    --w: 29cqw;
+  }
+  .warnermedia {
+    --x: 73.33;
+    --y: 70.34;
+    --lx: 43;
+    --ly: 69;
+    --w: 45cqw;
+  }
+  .discovery {
+    --x: 41.11;
+    --y: 82.88;
+    --lx: 74;
+    --ly: 80;
+    --w: 47cqw;
+  }
+  .skydance {
+    --x: 52.89;
+    --y: 87.62;
+    --lx: 40;
+    --ly: 93;
+    --w: 32cqw;
   }
 }
 @media screen {
