@@ -264,6 +264,9 @@ nav a[aria-current]::after {
   overflow: hidden;
   background: #fff0cf;
 }
+[data-scene='night'] .hero {
+  background: #062f42;
+}
 .scene,
 .scene img,
 canvas {
@@ -1205,6 +1208,12 @@ dialog::backdrop {
   .actions .button {
     font-size: clamp(13px, 3.62vw, 16px);
     padding: 0.89em 1.18em;
+  }
+  /* Animate only the landscape below the introduction. */
+  .hero canvas {
+    top: auto;
+    height: auto;
+    aspect-ratio: 1.78 / 1.55;
   }
   .scene {
     position: relative;

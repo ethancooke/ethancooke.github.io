@@ -10,6 +10,14 @@ Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Ope
 - In `garden.js`, adjust the leaves and fireflies. Animation stops when the scene is out of view or the visitor requests reduced motion. Sound is synthesized locally on demand and starts muted.
 - The fonts and illustrations live in `assets/`. EB Garamond and DM Sans are bundled with their SIL Open Font Licenses. The day/night preference is the only setting saved locally. There are no tracking scripts or runtime requests to GitHub.
 
+## Link previews and icons
+
+The homepage uses `https://tstr.icu/` for its canonical and Open Graph URLs. If the domain changes, update the absolute URLs in `index.html` along with `CNAME`. The search description and the shorter social description are separate. Keep the Open Graph and X Card descriptions in sync.
+
+- `assets/share.jpg` is the 1200 × 630 daytime share card. Its text is part of the image.
+- `apple-touch-icon.png` is a 180 × 180 version of the mountain mark on a solid background.
+- The numbered WebP files in `assets/` are smaller copies for narrow screens. Keep their framing consistent with the originals so the interactive positions still line up.
+
 ## GitHub Pages
 
 The site is served from the repository root. Keep `CNAME` set to `tstr.icu` and keep the empty `.nojekyll` file so GitHub Pages serves the static files directly. No Ruby dependencies or generated site directory are needed.

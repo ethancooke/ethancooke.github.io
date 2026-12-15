@@ -1,13 +1,27 @@
 const root = document.documentElement
 const theme = document.querySelector('#theme')
+// Keep both layers in paint order for the crossfade, but only request a scene when needed.
+function loadScene(name) {
+  const template = document.getElementById(name + '-scene')
+  if (template) template.replaceWith(template.content.cloneNode(true))
+  return document.querySelector('.scene .' + name)
+}
+loadScene(root.dataset.scene || 'day')
 function syncTheme() {
   const label = root.dataset.scene === 'night' ? 'Switch to day' : 'Switch to night'
   theme.title = label
   theme.setAttribute('aria-label', label)
 }
 syncTheme()
-theme.onclick = () => {
-  root.dataset.scene = root.dataset.scene === 'night' ? 'day' : 'night'
+theme.onclick = async () => {
+  const next = root.dataset.scene === 'night' ? 'day' : 'night'
+  const image = loadScene(next)
+  try {
+    await image.decode()
+  } catch {
+    if (!image.naturalWidth) return
+  }
+  root.dataset.scene = next
   try {
     localStorage.setItem('scene', root.dataset.scene)
   } catch {}

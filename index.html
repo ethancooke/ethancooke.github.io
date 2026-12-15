@@ -8,6 +8,35 @@
       content="Ethan Cooke, senior software developer in Canada. Build and release automation for HBO Max and discovery+, developer tools, and open-source apps for macOS."
     />
     <title>Ethan Cooke · Senior Software Developer</title>
+    <link rel="canonical" href="https://tstr.icu/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tstr.icu/" />
+    <meta property="og:title" content="Ethan Cooke · Senior Software Developer" />
+    <meta
+      property="og:description"
+      content="Forger of build systems, whittler of tools, and weaver of continuous paths."
+    />
+    <meta property="og:image" content="https://tstr.icu/assets/share.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="“Ethan Cooke · Senior Software Developer” above a sunlit hillside home with a round green door."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@EthanTestsLife" />
+    <meta name="twitter:title" content="Ethan Cooke · Senior Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Forger of build systems, whittler of tools, and weaver of continuous paths."
+    />
+    <meta name="twitter:image" content="https://tstr.icu/assets/share.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="“Ethan Cooke · Senior Software Developer” above a sunlit hillside home with a round green door."
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/eb-garamond.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
@@ -113,8 +142,19 @@
     <main>
       <section class="hero" id="home" aria-labelledby="name">
         <div class="scene">
-          <img class="day" src="assets/hillside.webp" alt="" fetchpriority="high" />
-          <img class="night" src="assets/evening.webp" alt="" fetchpriority="low" />
+          <template id="day-scene">
+            <picture>
+              <source media="(max-width: 600px)" srcset="assets/hillside-960.webp" />
+              <img class="day" src="assets/hillside.webp" alt="" fetchpriority="high" />
+            </picture>
+          </template>
+          <template id="night-scene">
+            <picture>
+              <source media="(max-width: 600px)" srcset="assets/evening-960.webp" />
+              <img class="night" src="assets/evening.webp" alt="" fetchpriority="high" />
+            </picture>
+          </template>
+          <noscript><img src="assets/hillside.webp" alt="" /></noscript>
           <div class="lantern"></div>
           <button
             class="door"
@@ -162,7 +202,16 @@
         </h2>
         <div class="collection">
           <article>
-            <div class="art"><img src="assets/gramophone.webp" alt="" loading="lazy" /></div>
+            <div class="art">
+              <img
+                src="assets/gramophone.webp"
+                srcset="assets/gramophone-320.webp 320w, assets/gramophone.webp 480w"
+                sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
+                alt=""
+                loading="lazy"
+                fetchpriority="low"
+              />
+            </div>
             <h3>SonarForge</h3>
             <p>One equalizer for everything you hear on your Mac, from music to video calls.</p>
             <button
@@ -175,7 +224,16 @@
             </button>
           </article>
           <article>
-            <div class="art"><img src="assets/map.webp" alt="" loading="lazy" /></div>
+            <div class="art">
+              <img
+                src="assets/map.webp"
+                srcset="assets/map-320.webp 320w, assets/map.webp 480w"
+                sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
+                alt=""
+                loading="lazy"
+                fetchpriority="low"
+              />
+            </div>
             <h3>GradleLens</h3>
             <p>
               Compare Gradle builds side by side to see which tasks slowed down and which missed the
@@ -191,7 +249,16 @@
             </button>
           </article>
           <article>
-            <div class="art"><img src="assets/chest.webp" alt="" loading="lazy" /></div>
+            <div class="art">
+              <img
+                src="assets/chest.webp"
+                srcset="assets/chest-320.webp 320w, assets/chest.webp 480w"
+                sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
+                alt=""
+                loading="lazy"
+                fetchpriority="low"
+              />
+            </div>
             <h3>RecoverD</h3>
             <p>Find deleted files on external drives and SD cards, then choose exactly what to save.</p>
             <button
@@ -220,8 +287,9 @@
         </h2>
         <div class="journey" role="group" aria-label="Career map. Select a milestone to open my résumé.">
           <picture>
+            <source media="(max-width: 480px)" srcset="assets/journey-portrait-640.webp" />
             <source media="(max-width: 760px)" srcset="assets/journey-portrait.webp" />
-            <img src="assets/journey.webp" alt="" loading="lazy" />
+            <img src="assets/journey.webp" alt="" loading="lazy" fetchpriority="low" />
           </picture>
           <svg class="trail landscape" aria-hidden="true" viewBox="0 0 1922 818">
             <defs>

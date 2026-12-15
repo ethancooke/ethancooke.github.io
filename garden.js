@@ -4,6 +4,7 @@
   const context = canvas.getContext('2d')
   const hero = canvas.parentElement
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const smallScreen = matchMedia('(max-width:760px)')
   const pointer = { x: -300, y: -300 }
   let width,
     height,
@@ -29,16 +30,16 @@
     size: 0.7 + random() * 1.35,
   }))
   function resize() {
-    width = hero.clientWidth
-    height = hero.clientHeight
+    width = canvas.clientWidth
+    height = canvas.clientHeight
     const scale = Math.min(devicePixelRatio, 1.6)
     canvas.width = width * scale
     canvas.height = height * scale
     context.setTransform(scale, 0, 0, scale, 0, 0)
   }
-  new ResizeObserver(resize).observe(hero)
+  new ResizeObserver(resize).observe(canvas)
   hero.addEventListener('pointermove', (event) => {
-    const rect = hero.getBoundingClientRect()
+    const rect = canvas.getBoundingClientRect()
     pointer.x = event.clientX - rect.left
     pointer.y = event.clientY - rect.top
   })
@@ -84,13 +85,13 @@
   }
   function render(stamp) {
     request = requestAnimationFrame(render)
-    if (stamp - previous < 1000 / 45) return
+    if (stamp - previous < 1000 / (smallScreen.matches ? 30 : 45)) return
     const dt = Math.min((stamp - previous) / 1000, 0.05)
     time += dt
     previous = stamp
     context.clearRect(0, 0, width, height)
     const night = document.documentElement.dataset.scene === 'night'
-    const mobile = matchMedia('(max-width:760px)').matches
+    const mobile = smallScreen.matches
     for (const item of leaves) leaf(item, dt, night, mobile)
     for (const p of lights) {
       const t = time * 0.63 + p.phase
