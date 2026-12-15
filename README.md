@@ -1,13 +1,14 @@
 # Ethan Cooke · Portfolio
 
-Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Open [the local preview](http://127.0.0.1:4173). Press Control-C in the server terminal to stop it. There is no installation or build step. Opening `index.html` directly works for reading and most interaction, but local file restrictions can affect the artwork mask and saved theme.
+Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Open [the local preview](http://127.0.0.1:4173). Press Control-C in the server terminal to stop it. There is no installation or build step. Opening `index.html` directly works for reading and most interaction, but local file restrictions can affect music playback, the artwork mask, and the saved theme.
 
 ## Editing
 
 - In `index.html`, edit the introduction, project summaries, work history, contact links, and printable résumé. Each project heading uses the exact GitHub repository name.
 - In `portfolio.js`, keep the project details in the same order as the cards in the HTML. This file handles navigation, dialogs, and switching between the two illustrations.
 - In `style.css`, adjust the palette, typography, responsive layouts, and print styles. The transparent button over the door moves with the landscape.
-- In `garden.js`, adjust the leaves and fireflies. Animation stops when the scene is out of view or the visitor requests reduced motion. Sound is synthesized locally on demand and starts muted.
+- In `garden.js`, adjust the leaves and fireflies. Animation stops when the scene is out of view or the visitor requests reduced motion.
+- The speaker button in `garden.js` starts the looping soundtrack. No music loads until the visitor opts in. The current track loads first, followed by the other track for a 2.4-second crossfade when the scene changes. Both MP3s in `assets/` use instrument samples from [Versilian Studios Chamber Orchestra Community Edition](https://github.com/sgossner/VSCO-2-CE).
 - The fonts and illustrations live in `assets/`. EB Garamond and DM Sans are bundled with their SIL Open Font Licenses. The day/night preference is the only setting saved locally. There are no tracking scripts or runtime requests to GitHub.
 
 ## Link previews and icons

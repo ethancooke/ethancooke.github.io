@@ -129,81 +129,128 @@
   }).observe(hero)
 })()
 
-// Opt-in ambience generated locally. Filtered wind and short, randomized birdsong.
+// Music is opt-in on every visit. Load the other scene only after playback starts.
 ;(() => {
   const button = document.getElementById('audio')
   if (!window.AudioContext) {
-    button.hidden = true
     button.style.display = 'none'
     return
   }
-  let audio,
-    master,
-    timer,
-    active = false
-  function initialize() {
-    audio = new AudioContext()
-    master = audio.createGain()
-    master.gain.value = 0
-    master.connect(audio.destination)
-    const buffer = audio.createBuffer(1, audio.sampleRate * 9, audio.sampleRate)
-    const data = buffer.getChannelData(0)
-    let wind = 0
-    for (let i = 0; i < data.length; i++) {
-      wind = wind * 0.977 + (Math.random() - 0.5) * 0.13
-      data[i] = wind * Math.min(1, i / 900, (data.length - i) / 900)
-    }
-    const source = audio.createBufferSource()
-    source.buffer = buffer
-    source.loop = true
-    const filter = audio.createBiquadFilter()
-    filter.type = 'lowpass'
-    filter.frequency.value = 650
-    const lfo = audio.createOscillator()
-    const depth = audio.createGain()
-    depth.gain.value = 360
-    lfo.frequency.value = 0.117
-    lfo.connect(depth).connect(filter.frequency)
-    lfo.start()
-    source.connect(filter).connect(master)
-    source.start()
+  const root = document.documentElement
+  const tracks = {
+    day: { name: 'By the Green Door', url: 'assets/by-the-green-door.mp3' },
+    night: { name: 'When the Lanterns Glow', url: 'assets/when-the-lanterns-glow.mp3' },
   }
-  function call() {
-    const night = document.documentElement.dataset.scene === 'night'
-    const pitch = (night ? 880 : 2200) + Math.random() * (night ? 120 : 600)
-    const pattern = night ? [1, 0.76] : [1, 1.25, 1.07, 1.14]
-    pattern.forEach((note, index) => {
-      const start = audio.currentTime + 0.22 + index * (night ? 0.44 : 0.157)
-      const end = start + (night ? 0.32 : 0.135)
-      const tone = audio.createOscillator()
-      const level = audio.createGain()
-      tone.frequency.setValueAtTime(pitch * note, start)
-      tone.frequency.exponentialRampToValueAtTime(
-        pitch * note * (night ? 0.85 : 1.31),
-        start + (end - start) * 0.55,
-      )
-      tone.frequency.linearRampToValueAtTime(pitch * note * 0.94, end)
-      level.gain.setValueAtTime(0.00001, start)
-      level.gain.exponentialRampToValueAtTime(0.049, start + 0.034)
-      level.gain.exponentialRampToValueAtTime(0.00001, end)
-      tone.connect(level).connect(master)
-      tone.start(start)
-      tone.stop(end)
-    })
-    timer = setTimeout(call, 5200 + Math.random() * 7000)
-  }
-  button.onclick = async () => {
-    if (!audio) initialize()
-    active = !active
-    clearTimeout(timer)
-    if (active) {
-      await audio.resume()
-      if (!active) return
-      call()
-    } else timer = setTimeout(() => audio.suspend(), 500)
-    master.gain.setTargetAtTime(active ? 0.19 : 0, audio.currentTime, 0.085)
-    button.setAttribute('aria-pressed', String(active))
-    button.title = active ? 'Mute nature sounds' : 'Play nature sounds'
+  const crossfade = 2.4
+  const voices = new Set()
+  let scene = root.dataset.scene || 'day'
+  let audio, current
+  let enabled = false
+  let offset = 0
+  let request = 0
+
+  function updateButton() {
+    button.setAttribute('aria-pressed', String(enabled))
+    button.title = (enabled ? 'Mute ' : 'Play ') + tracks[scene].name
     button.setAttribute('aria-label', button.title)
   }
+
+  function load(track) {
+    if (!track.buffer) {
+      track.buffer = fetch(track.url)
+        .then((response) => {
+          if (!response.ok) throw new Error('Could not load ' + track.url)
+          return response.arrayBuffer()
+        })
+        .then((bytes) => audio.decodeAudioData(bytes))
+        .catch((error) => {
+          track.buffer = null
+          throw error
+        })
+    }
+    return track.buffer
+  }
+
+  // Equal-power curves keep the level steady while both tracks are audible.
+  function fade(param, target, seconds) {
+    const now = audio.currentTime
+    const start = param.value
+    param.cancelScheduledValues(now)
+    param.setValueAtTime(start, now)
+    const steps = seconds === crossfade ? 24 : 1
+    for (let i = 1; i <= steps; i++) {
+      const phase = (i / steps) * Math.PI * 0.5
+      const level = start * Math.cos(phase) + target * Math.sin(phase)
+      param.linearRampToValueAtTime(level, now + (seconds * i) / steps)
+    }
+  }
+
+  function stop(seconds) {
+    for (const voice of voices) {
+      // Retire any older fading tracks promptly on rapid toggles or mute.
+      const duration = voice === current ? seconds : 0.08
+      fade(voice.gain.gain, 0, duration)
+      voice.source.stop(audio.currentTime + duration + 0.015)
+    }
+    current = null
+  }
+
+  async function play() {
+    const id = ++request
+    try {
+      if (!audio) audio = new AudioContext()
+      const [buffer] = await Promise.all([load(tracks[scene]), audio.resume()])
+      if (id !== request || !enabled || current?.scene === scene) return
+
+      // Keep the previous track playing until the incoming one is ready.
+      const duration = current ? crossfade : 0.09
+      stop(duration)
+      const source = audio.createBufferSource()
+      const gain = audio.createGain()
+      source.buffer = buffer
+      source.loop = true
+      gain.gain.value = 0
+      source.connect(gain).connect(audio.destination)
+      const voice = { scene, source, gain, start: audio.currentTime - offset }
+      source.onended = () => {
+        source.disconnect()
+        gain.disconnect()
+        voices.delete(voice)
+        if (!enabled && !voices.size) audio.suspend()
+      }
+      source.start(audio.currentTime, offset)
+      current = voice
+      voices.add(voice)
+      fade(gain.gain, 0.78, duration)
+      // A failed background load can be retried when the theme changes.
+      load(scene === 'day' ? tracks.night : tracks.day).catch(() => {})
+    } catch (error) {
+      if (id !== request) return
+      enabled = false
+      stop(0.08)
+      updateButton()
+      console.warn('Music unavailable', error)
+    }
+  }
+
+  button.onclick = () => {
+    enabled = !enabled
+    if (enabled) play()
+    else {
+      request++
+      if (current?.scene === scene) {
+        offset = (audio.currentTime - current.start) % current.source.buffer.duration
+      }
+      stop(0.08)
+    }
+    updateButton()
+  }
+
+  new MutationObserver(() => {
+    scene = root.dataset.scene || 'day'
+    offset = 0
+    if (enabled) play()
+    updateButton()
+  }).observe(root, { attributes: true, attributeFilter: ['data-scene'] })
+  updateButton()
 })()
