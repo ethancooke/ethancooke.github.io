@@ -4,6 +4,9 @@ const theme = document.querySelector('#theme')
 function loadScene(name) {
   const template = document.getElementById(name + '-scene')
   if (template) template.replaceWith(template.content.cloneNode(true))
+  if (name === 'night') {
+    document.querySelectorAll('.art template').forEach((art) => art.replaceWith(art.content))
+  }
   return document.querySelector('.scene .' + name)
 }
 loadScene(root.dataset.scene || 'day')
@@ -117,8 +120,9 @@ function selectProject(index) {
   const card = cards[selected]
   const name = card.querySelector('h3').textContent
   const preview = dialog.querySelector('.preview')
-  preview.style.backgroundColor = data.color
-  preview.querySelector('img').src = card.querySelector('img').src
+  const night = root.dataset.scene === 'night'
+  preview.style.backgroundColor = night ? 'var(--paper)' : data.color
+  preview.querySelector('img').src = card.querySelector(night ? '.art .night' : '.art img').src
   dialog.querySelector('h3').textContent = name
   dialog.querySelector('p').textContent = data.description
   dialog.querySelector('.eyebrow').textContent = data.type

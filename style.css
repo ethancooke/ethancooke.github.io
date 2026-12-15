@@ -531,21 +531,21 @@ article + article {
   min-height: 0;
   object-fit: contain;
   position: absolute;
-  mix-blend-mode: multiply;
+  transition: opacity 0.5s;
 }
-.art img,
+.art img:first-child,
 .preview img {
+  mix-blend-mode: multiply;
   filter: contrast(1.12) brightness(1.09);
 }
 [data-scene='night'] .art {
   mix-blend-mode: normal;
 }
-[data-scene='night'] .art img {
+[data-scene='night'] .art img:first-child {
+  opacity: 0;
+}
+[data-scene='night'] .preview img {
   mix-blend-mode: normal;
-  clip-path: circle(closest-side);
-  background: #fdf5e6;
-  padding: 14px;
-  width: auto;
   filter: none;
 }
 article:hover .art,
@@ -951,7 +951,6 @@ dialog::backdrop {
 }
 .preview img {
   height: clamp(110px, 24vh, 220px);
-  mix-blend-mode: multiply;
 }
 .preview .close {
   position: absolute;
