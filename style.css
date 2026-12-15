@@ -601,6 +601,16 @@ article .text-link::after {
   margin: 32px auto;
   color: #203521;
   --trail: #903820;
+  --ring: #fff3ce;
+  --label-shadow: #fff4da;
+  --label-wash: 255 239 205;
+}
+[data-scene='night'] .journey {
+  color: var(--ink);
+  --trail: #ffca72;
+  --ring: #09262d;
+  --label-shadow: #02171f;
+  --label-wash: 7 41 49;
 }
 .journey picture,
 .journey img,
@@ -612,13 +622,14 @@ article .text-link::after {
   pointer-events: none;
 }
 .journey picture {
+  transition: opacity 0.5s;
   mask-image:
     linear-gradient(to right, transparent, black 3%, black 97%, transparent),
     linear-gradient(transparent, black 6%, black 94%, transparent);
   mask-composite: intersect;
 }
-[data-scene='night'] .journey img {
-  filter: brightness(0.87) saturate(0.86);
+[data-scene='night'] .journey .day {
+  opacity: 0;
 }
 .trail {
   color: var(--trail);
@@ -630,6 +641,9 @@ article .text-link::after {
   stroke-width: 5;
   stroke-dasharray: 8 12;
   filter: drop-shadow(0 0 2px #ffffcd);
+}
+[data-scene='night'] .road {
+  filter: drop-shadow(0 0 2px #02171f) drop-shadow(0 0 5px #ffab3373);
 }
 .ink {
   stroke: white;
@@ -683,7 +697,7 @@ article .text-link::after {
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--trail);
-  border: 3px solid #fff3ce;
+  border: 3px solid var(--ring);
   box-shadow:
     0 0 0 1.6px var(--trail),
     0 2px 5px #44281273;
@@ -691,8 +705,11 @@ article .text-link::after {
 .skydance .pin::before {
   box-shadow:
     0 0 0 2px var(--trail),
-    0 0 0 5px #ffecbb,
+    0 0 0 5px var(--ring),
     0 0 0 6px var(--trail);
+}
+[data-scene='night'] .pin::before {
+  filter: drop-shadow(0 0 5px #ffac3880);
 }
 .map-label {
   left: calc(50% + (var(--lx) - var(--x)) * 1cqw);
@@ -701,8 +718,8 @@ article .text-link::after {
   font: 600 clamp(17px, 1.98cqw, 27px)/1.04 var(--serif);
   letter-spacing: -0.025em;
   text-shadow:
-    0 0 3px #fff4da,
-    0 0 6px #fff4da;
+    0 0 3px var(--label-shadow),
+    0 0 6px var(--label-shadow);
   isolation: isolate;
 }
 .map-label::before {
@@ -710,7 +727,12 @@ article .text-link::after {
   position: absolute;
   z-index: -1;
   inset: -30% -6%;
-  background: radial-gradient(ellipse, #ffefcd 30%, #ffefcdcc 48%, transparent 73%);
+  background: radial-gradient(
+    ellipse,
+    rgb(var(--label-wash)) 30%,
+    rgb(var(--label-wash) / 80%) 48%,
+    transparent 73%
+  );
   pointer-events: none;
 }
 .map-label b {

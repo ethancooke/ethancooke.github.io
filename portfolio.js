@@ -2,11 +2,9 @@ const root = document.documentElement
 const theme = document.querySelector('#theme')
 // Keep both layers in paint order for the crossfade, but only request a scene when needed.
 function loadScene(name) {
-  const template = document.getElementById(name + '-scene')
-  if (template) template.replaceWith(template.content.cloneNode(true))
-  if (name === 'night') {
-    document.querySelectorAll('.art template').forEach((art) => art.replaceWith(art.content))
-  }
+  document.querySelectorAll(`template[data-scene="${name}"]`).forEach((template) => {
+    template.replaceWith(template.content)
+  })
   return document.querySelector('.scene .' + name)
 }
 loadScene(root.dataset.scene || 'day')
