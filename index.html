@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Ethan Cooke, senior software developer in Canada. Build and release automation for HBO Max and discovery+, developer tools, and open-source apps for macOS."
+    />
+    <title>Ethan Cooke · Senior Software Developer</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/eb-garamond.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem('scene') === 'night') document.documentElement.dataset.scene = 'night'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="portfolio.js"></script>
+    <script defer src="garden.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.1.8-.25.8-.57v-2.2c-3.3.71-3.99-1.4-3.99-1.4-.53-1.37-1.31-1.74-1.31-1.74-1.07-.73.08-.71.08-.71 1.19.08 1.82 1.22 1.82 1.22 1.05 1.81 2.77 1.29 3.45.99.11-.77.42-1.3.75-1.6-2.63-.3-5.39-1.32-5.39-5.87 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.26 1.21a11.25 11.25 0 0 1 5.93 0c2.26-1.53 3.25-1.21 3.25-1.21.65 1.64.24 2.85.12 3.15a4.6 4.6 0 0 1 1.23 3.19c0 4.56-2.78 5.56-5.42 5.86.43.37.81 1.09.81 2.19v3.26c0 .32.21.68.81.57A11.8 11.8 0 0 0 12 .5Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM4.3 9H7.6V20H4.3ZM6 3.7a1.92 1.92 0 1 0 0 3.84A1.92 1.92 0 1 0 6 3.7ZM10 9v11h3.35v-5.6c0-1.5.32-2.75 2.04-2.75 1.73 0 1.76 1.57 1.76 2.88V20h3.34v-6.22c0-3-.62-5.04-4.02-5.04-1.6 0-2.7.87-3.2 1.74V9Z"
+        />
+      </symbol>
+      <symbol id="x" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M1 2h6.7l5.56 7.43L19.8 2h2.36l-7.84 8.87L23 22h-6.8l-6.04-8.02L3.08 22H.7L9.1 12.53ZM4.5 3.7l12.54 16.6h2.42L6.89 3.7Z"
+        />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9.04 9.04 0 1 0 11.3 11.3Z" />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M17 1l1.1 3.8L22 6l-3.9 1.1L17 11l-1.1-3.9L12 6l3.9-1.2Z"
+        />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" />
+        <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M18.4 18.4 20 20M4 20l1.6-1.6M18.4 5.6 20 4" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15" />
+      </symbol>
+      <symbol id="paper" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h6" />
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      <symbol id="branch" viewBox="0 0 64 26">
+        <path d="M1 21Q35 18 55 5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path
+          d="M47 9Q50 0 64 1 58 9 47 9M39 12Q37 5 46 0q0 8-7 12M31 15Q21 12 25 2q6 4 6 13M20 18Q8 17 8 8q9 2 12 10M41 12q8-3 16 2-10 4-16-2M30 16q11-1 16 5-11 2-16-5M16 19q11-2 14 6-9 0-14-6"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#home"
+          ><img src="assets/mark.svg" alt="" width="68" height="48" />Ethan Cooke</a
+        >
+        <nav id="navigation" aria-label="Main">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="utilities">
+          <div class="socials">
+            <a href="https://github.com/ethancooke" aria-label="GitHub" title="GitHub"
+              ><svg aria-hidden="true"><use href="#github" /></svg
+            ></a>
+            <a href="https://www.linkedin.com/in/ethanrcooke/" aria-label="LinkedIn" title="LinkedIn"
+              ><svg aria-hidden="true"><use href="#linkedin" /></svg
+            ></a>
+            <a href="https://x.com/EthanTestsLife" aria-label="X" title="X"
+              ><svg aria-hidden="true"><use href="#x" /></svg
+            ></a>
+          </div>
+          <button id="theme" aria-label="Switch to night">
+            <svg aria-hidden="true" class="moon"><use href="#moon" /></svg
+            ><svg aria-hidden="true" class="sun"><use href="#sun" /></svg>
+          </button>
+          <button id="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home" aria-labelledby="name">
+        <div class="scene">
+          <img class="day" src="assets/hillside.webp" alt="" fetchpriority="high" />
+          <img class="night" src="assets/evening.webp" alt="" fetchpriority="low" />
+          <div class="lantern"></div>
+          <button
+            class="door"
+            aria-label="Knock on the green door"
+            aria-haspopup="dialog"
+            data-dialog="workshop"
+          ></button>
+        </div>
+        <canvas aria-hidden="true"></canvas>
+        <div class="intro">
+          <div class="eyebrow"><span class="rule"></span>Senior Software Developer</div>
+          <h1 id="name">Ethan Cooke</h1>
+          <p>
+            I sped up builds and automated releases for HBO Max and discovery+. I enjoy improving systems
+            and building tools that make software easier to develop and use.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#projects"
+              ><svg aria-hidden="true"><use href="#book" /></svg>Explore projects</a
+            >
+            <button class="button" data-dialog="resume" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#paper" /></svg>View résumé
+            </button>
+          </div>
+        </div>
+        <button
+          id="audio"
+          aria-label="Play nature sounds"
+          aria-pressed="false"
+          title="Play nature sounds"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path class="silent" d="m16 10 5 5m0-5-5 5" />
+            <path class="playing" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+          </svg>
+        </button>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="project-title">
+        <h2 id="project-title">
+          <svg aria-hidden="true"><use href="#branch" /></svg>Selected Projects<svg aria-hidden="true">
+            <use href="#branch" />
+          </svg>
+        </h2>
+        <div class="collection">
+          <article>
+            <div class="art"><img src="assets/gramophone.webp" alt="" loading="lazy" /></div>
+            <h3>SonarForge</h3>
+            <p>One equalizer for everything you hear on your Mac, from music to video calls.</p>
+            <button
+              class="text-link"
+              data-project="0"
+              aria-haspopup="dialog"
+              aria-label="Explore SonarForge"
+            >
+              Explore project <svg aria-hidden="true"><use href="#right" /></svg>
+            </button>
+          </article>
+          <article>
+            <div class="art"><img src="assets/map.webp" alt="" loading="lazy" /></div>
+            <h3>GradleLens</h3>
+            <p>
+              Compare Gradle builds side by side to see which tasks slowed down and which missed the
+              cache.
+            </p>
+            <button
+              class="text-link"
+              data-project="1"
+              aria-haspopup="dialog"
+              aria-label="Explore GradleLens"
+            >
+              Explore project <svg aria-hidden="true"><use href="#right" /></svg>
+            </button>
+          </article>
+          <article>
+            <div class="art"><img src="assets/chest.webp" alt="" loading="lazy" /></div>
+            <h3>RecoverD</h3>
+            <p>Find deleted files on external drives and SD cards, then choose exactly what to save.</p>
+            <button
+              class="text-link"
+              data-project="2"
+              aria-haspopup="dialog"
+              aria-label="Explore RecoverD"
+            >
+              Explore project <svg aria-hidden="true"><use href="#right" /></svg>
+            </button>
+          </article>
+        </div>
+        <a class="button" href="https://github.com/ethancooke?tab=repositories"
+          ><svg aria-hidden="true"><use href="#github" /></svg>All projects on GitHub<svg
+            aria-hidden="true"
+          >
+            <use href="#out" /></svg
+        ></a>
+      </section>
+
+      <section id="experience" class="section" aria-labelledby="work-title">
+        <h2 id="work-title">
+          <svg aria-hidden="true"><use href="#branch" /></svg>Experience<svg aria-hidden="true">
+            <use href="#branch" />
+          </svg>
+        </h2>
+        <div class="journey" role="group" aria-label="Career map. Select a milestone to open my résumé.">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/journey-portrait.webp" />
+            <img src="assets/journey.webp" alt="" loading="lazy" />
+          </picture>
+          <svg class="trail landscape" aria-hidden="true" viewBox="0 0 1922 818">
+            <defs>
+              <path
+                id="overland"
+                d="M430 749 C460 675 560 671 540 545
+                C522 468 334 494 352 369
+                C409 403 432 378 485 403 C556 433 612 365 689 399
+                S769 433 825 417 Q871 404 946 426 T1077 428 L1110 422
+                C1190 408 1252 482 1330 430 Q1370 397 1431 389"
+              />
+              <mask id="overland-ink">
+                <use href="#overland" class="ink" />
+              </mask>
+            </defs>
+            <use href="#overland" class="road" mask="url(#overland-ink)" />
+          </svg>
+          <svg class="trail portrait" aria-hidden="true" viewBox="0 0 866 1817">
+            <defs>
+              <path
+                id="valley"
+                d="M242 261 C235 316 119 307 126 396
+                C135 459 259 482 349 485 S577 530 586 602
+                C590 700 453 718 374 745 S218 830 216 898
+                C222 1004 371 954 406 1060 Q416 1139 518 1168 T635 1278
+                C632 1388 260 1375 260 1506"
+              />
+              <mask id="valley-ink">
+                <use href="#valley" class="ink" />
+              </mask>
+            </defs>
+            <use href="#valley" class="road" mask="url(#valley-ink)" />
+          </svg>
+          <button
+            class="stop college"
+            data-dialog="resume"
+            data-entry="education"
+            aria-haspopup="dialog"
+          >
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"><b>2008</b>Algonquin College</span>
+          </button>
+          <button
+            class="stop graduation"
+            data-dialog="resume"
+            data-entry="education"
+            aria-haspopup="dialog"
+          >
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"><b>2010</b>Graduated</span>
+          </button>
+          <button
+            class="stop early"
+            data-dialog="resume"
+            data-entry="early-roles"
+            aria-haspopup="dialog"
+          >
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"><b>2011 – 2016</b>Earlier Years In QA</span>
+          </button>
+          <button class="stop aviation" data-dialog="resume" data-entry="ifs" aria-haspopup="dialog">
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"><b>2016 – 2019</b>IFS / Mxi Technologies</span>
+          </button>
+          <button
+            class="stop streaming"
+            data-dialog="resume"
+            data-entry="streaming"
+            aria-haspopup="dialog"
+          >
+            <span class="pin" aria-hidden="true"></span>
+            <span class="map-label"
+              ><b>2019 – 2026</b>You.i TV → WarnerMedia →<br />Warner Bros. Discovery → Skydance</span
+            >
+          </button>
+        </div>
+        <button class="button" data-dialog="resume" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#paper" /></svg>View résumé
+        </button>
+      </section>
+    </main>
+    <footer id="contact">
+      <h2>
+        <svg aria-hidden="true"><use href="#branch" /></svg>Get in touch<svg aria-hidden="true">
+          <use href="#branch" />
+        </svg>
+      </h2>
+      <p>Want to talk about a project or working together?</p>
+      <div class="connections">
+        <a href="https://www.linkedin.com/in/ethanrcooke/"
+          ><svg aria-hidden="true"><use href="#linkedin" /></svg>LinkedIn</a
+        >
+        <a href="https://x.com/EthanTestsLife"
+          ><svg aria-hidden="true"><use href="#x" /></svg>@EthanTestsLife</a
+        >
+        <a href="https://github.com/ethancooke"
+          ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
+        >
+      </div>
+      <div class="end">
+        <span>© Ethan Cooke</span
+        ><a href="#home"
+          >Back to top <svg aria-hidden="true"><use href="#right" /></svg
+        ></a>
+      </div>
+    </footer>
+
+    <dialog id="project" aria-labelledby="project-name">
+      <div class="preview">
+        <img alt="" />
+        <button class="round close" aria-label="Close project" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="details" aria-live="polite">
+        <div class="eyebrow"></div>
+        <h3 id="project-name"></h3>
+        <p></p>
+        <ul></ul>
+        <div class="controls">
+          <a class="button primary"
+            ><svg aria-hidden="true"><use href="#github" /></svg>View on GitHub
+            <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <button class="round previous" aria-label="Previous project">
+            <svg aria-hidden="true"><use href="#right" /></svg>
+          </button>
+          <button class="round next" aria-label="Next project">
+            <svg aria-hidden="true"><use href="#right" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="resume" aria-labelledby="resume-name">
+      <div class="toolbar">
+        <button class="text-link" id="print">
+          Print / Save PDF <svg aria-hidden="true"><use href="#paper" /></svg>
+        </button>
+        <button class="round close" aria-label="Close résumé" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="document">
+        <div class="resume-heading">
+          <div>
+            <h2 id="resume-name">Ethan Cooke</h2>
+            <p>Senior Software Developer · Canada</p>
+          </div>
+          <div class="resume-links">
+            <a href="https://www.linkedin.com/in/ethanrcooke/">LinkedIn</a>
+            <a href="https://github.com/ethancooke">GitHub</a>
+          </div>
+        </div>
+        <p class="resume-intro">
+          I build tools that help developers catch problems early and ship software faster.
+        </p>
+        <h3>Experience</h3>
+        <h4 id="streaming" tabindex="-1">
+          <span>Senior Software Developer · Skydance</span>
+          <span>2022–2026</span>
+        </h4>
+        <p>I led work on the build and release pipelines for HBO Max and discovery+.</p>
+        <h4>
+          <span>Software Developer · You.i TV / WarnerMedia</span>
+          <span>2019–2022</span>
+        </h4>
+        <p>I moved streaming app builds to AWS and automated server setup.</p>
+        <h4 id="ifs" tabindex="-1">
+          <span>Software Developer in Test · IFS / Mxi Technologies</span>
+          <span>2016–2019</span>
+        </h4>
+        <p>I used automated tests to find performance bottlenecks in aviation software.</p>
+        <h4 id="early-roles" tabindex="-1">
+          <span>Earlier Years In QA</span>
+          <span>2011–2016</span>
+        </h4>
+        <p>I tested applications and trained customers during software rollouts.</p>
+        <div class="resume-background">
+          <div>
+            <h3>Core tools</h3>
+            <p>AWS, GitHub Actions, Gradle, Docker, Python</p>
+          </div>
+          <div>
+            <h3 id="education" tabindex="-1">Education</h3>
+            <p>Diploma in Computer Programming<br />Algonquin College</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="workshop" aria-labelledby="inside">
+      <div class="toolbar">
+        <button class="round close" aria-label="Close workshop" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="details">
+        <div class="eyebrow">Behind the green door</div>
+        <h3 id="inside">Inside my workshop</h3>
+        <p>
+          Every Mac app needs a few of the same things. I built <b>AppleFactory</b> so I could start each
+          new one with a SwiftUI project, automated tests, and a release pipeline for signing and
+          notarization already in place.
+        </p>
+        <a class="button primary" href="https://github.com/ethancooke/AppleFactory"
+          ><svg aria-hidden="true"><use href="#github" /></svg>Explore AppleFactory
+          <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </div>
+    </dialog>
+  </body>
+</html>

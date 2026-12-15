@@ -1,25 +1,150 @@
----
-permalink: /404.html
-layout: page
----
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · Page not found · Ethan Cooke</title>
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem('scene') === 'night') document.documentElement.dataset.scene = 'night'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        position: relative;
+        isolation: isolate;
+        text-align: center;
+        padding: 2rem 4vw;
+      }
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url('/assets/journey.webp') center / 100% 100% no-repeat;
+        mask-image: radial-gradient(ellipse at center, transparent 19%, #0001 33%, #000 70%);
+      }
+      [data-scene='night'] body::before {
+        opacity: 0.65;
+        filter: sepia(0.5) hue-rotate(135deg) brightness(0.6);
+      }
+      main {
+        animation: enter 0.65s both;
+      }
+      .compass {
+        width: clamp(78px, 13svh, 130px);
+        height: auto;
+        color: var(--gold);
+        margin: 0 auto 1rem;
+      }
+      .needle {
+        transform-origin: center;
+        transform: rotate(28deg);
+        animation: find-north 2.2s ease-in-out;
+      }
+      @keyframes find-north {
+        0% {
+          transform: rotate(-100deg);
+        }
+        45% {
+          transform: rotate(51deg);
+        }
+        72% {
+          transform: rotate(17deg);
+        }
+        90% {
+          transform: rotate(31deg);
+        }
+      }
+      .eyebrow,
+      .actions {
+        justify-content: center;
+      }
+      .rule:last-child {
+        transform: rotate(180deg);
+      }
+      h1 {
+        font-size: clamp(3.2rem, 10vw, 9rem);
+        margin: 0.05em 0 0.2em;
+      }
+      p {
+        font-size: clamp(1rem, 1.5vw, 1.35rem);
+        text-wrap: balance;
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      .button:not(.primary) {
+        background: var(--paper);
+      }
+      .brand {
+        justify-content: center;
+        margin: clamp(2rem, 6vh, 5rem) auto 0;
+        width: fit-content;
+        font-size: 21px;
+      }
+      .brand img {
+        width: 2em;
+      }
+      @media (max-aspect-ratio: 1/1) {
+        body::before {
+          background-image: url('/assets/journey-portrait.webp');
+          mask-image: radial-gradient(ellipse at center, transparent 24%, #0001 40%, #000 74%);
+        }
+        h1 {
+          font-size: 15vw;
+        }
+      }
+      @media (max-height: 540px), (max-width: 540px) {
+        body::before {
+          mask-image: radial-gradient(ellipse at center, transparent 22%, #0001 49%, #000 80%);
+        }
+        .brand {
+          margin-top: 1.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg class="compass" viewBox="0 0 120 120" aria-hidden="true" stroke-width="1.2">
+        <circle cx="60" cy="60" r="48" stroke-dasharray="1 4.0265" stroke-width="3" />
+        <circle cx="60" cy="60" r="43" />
+        <path
+          d="M60 1l4 11-4 9-4-9ZM60 119l4-11-4-9-4 9ZM1 60l11 4 9-4-9-4ZM119 60l-11 4-9-4 9-4Z"
+          fill="currentColor"
+        />
+        <path
+          d="M60 23l6 23 16-8-8 16 23 6-23 6 8 16-16-8-6 23-6-23-16 8 8-16-23-6 23-6-8-16 16 8Z"
+          opacity=".48"
+        />
+        <g class="needle">
+          <path d="M60 17l9 43-9 43-9-43Z" fill="var(--paper)" stroke="var(--ink)" />
+          <path d="M60 17l9 43H51Z" fill="var(--ink)" stroke="var(--ink)" />
+          <path d="M60 17v86l9-43Z" fill="currentColor" stroke="none" />
+          <circle cx="60" cy="60" r="4" fill="var(--paper)" stroke="var(--ink)" />
+        </g>
+      </svg>
+      <div class="eyebrow"><span class="rule"></span>404 · Page not found<span class="rule"></span></div>
+      <h1>Off the map</h1>
+      <p>You’ve wandered off the path. Let’s get you back.</p>
+      <div class="actions">
+        <a class="button primary" href="/">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7" /></svg>
+          Back home
+        </a>
+        <a class="button" href="/#projects">Explore projects</a>
+      </div>
+      <a class="brand" href="/"
+        ><img src="/assets/mark.svg" alt="" width="40" height="28" />Ethan Cooke</a
+      >
+    </main>
+  </body>
+</html>
