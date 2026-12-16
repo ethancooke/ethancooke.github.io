@@ -75,7 +75,7 @@
       preload.href = 'assets/' + hill + (matchMedia('(max-width: 600px)').matches ? '-960' : '') + '.webp'
       document.head.append(preload)
     </script>
-    <link rel="stylesheet" href="style.css?v=4360ab5" />
+    <link rel="stylesheet" href="style.css?v=868cd95" />
     <noscript>
       <style>
         #theme, #menu, #audio, .door, [data-project] { display: none; }
@@ -87,7 +87,7 @@
         }
       </style>
     </noscript>
-    <script defer src="portfolio.js?v=9906c0b"></script>
+    <script defer src="portfolio.js?v=2b2d4f7"></script>
     <script defer src="journey.js?v=6f05ad1"></script>
     <script defer src="garden.js?v=e6989ff"></script>
   </head>
@@ -283,6 +283,46 @@
             </noscript>
           </article>
           <article>
+            <div class="art voice">
+              <template data-scene="day">
+                <img
+                  class="day"
+                  src="assets/brass.webp"
+                  srcset="assets/brass-320.webp 320w, assets/brass.webp 480w"
+                  sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
+                  alt=""
+                  loading="lazy"
+                  fetchpriority="low"
+                />
+              </template>
+              <noscript><img class="day" src="assets/brass-320.webp" alt="" loading="lazy" /></noscript>
+              <template data-scene="night">
+                <img
+                  class="night"
+                  src="assets/brass-night.webp"
+                  srcset="assets/brass-night-320.webp 320w, assets/brass-night.webp 480w"
+                  sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
+                  alt=""
+                  loading="lazy"
+                  fetchpriority="low"
+                />
+              </template>
+            </div>
+            <h3>SonarVoice</h3>
+            <p>Shape how you sound on calls and streams with live mic EQ and voice effects.</p>
+            <button
+              class="text-link"
+              data-project="1"
+              aria-haspopup="dialog"
+              aria-label="Explore project SonarVoice"
+            >
+              Explore project <svg aria-hidden="true"><use href="#right" /></svg>
+            </button>
+            <noscript>
+              <a class="text-link" href="https://github.com/ethancooke/SonarVoice">View on GitHub</a>
+            </noscript>
+          </article>
+          <article>
             <div class="art">
               <template data-scene="day">
                 <img
@@ -315,7 +355,7 @@
             </p>
             <button
               class="text-link"
-              data-project="1"
+              data-project="2"
               aria-haspopup="dialog"
               aria-label="Explore project GradleLens"
             >
@@ -355,7 +395,7 @@
             <p>Find deleted files on external drives and SD cards, then choose exactly what to save.</p>
             <button
               class="text-link"
-              data-project="2"
+              data-project="3"
               aria-haspopup="dialog"
               aria-label="Explore project RecoverD"
             >
@@ -545,6 +585,15 @@
     <dialog id="project" aria-labelledby="project-name">
       <div class="preview">
         <img alt="" />
+        <button class="screenshot" aria-haspopup="dialog">
+          <img alt="" />
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6m-3-3v6" />
+            </svg>
+            Enlarge screenshot
+          </span>
+        </button>
         <button class="round close" aria-label="Close project" autofocus>
           <svg aria-hidden="true"><use href="#close" /></svg>
         </button>
@@ -566,6 +615,18 @@
             <svg aria-hidden="true"><use href="#right" /></svg>
           </button>
         </div>
+      </div>
+    </dialog>
+    <dialog id="screenshot" aria-labelledby="screenshot-title">
+      <div class="toolbar">
+        <strong id="screenshot-title"></strong>
+        <button id="zoom">Zoom in</button>
+        <button class="round close" aria-label="Close screenshot" autofocus>
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="magnifier" tabindex="0" role="region" aria-label="Screenshot">
+        <img alt="" />
       </div>
     </dialog>
     <dialog id="workshop" aria-labelledby="inside">

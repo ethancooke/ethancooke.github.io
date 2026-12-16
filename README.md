@@ -12,6 +12,8 @@ Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Ope
 - The speaker button in `garden.js` starts the looping soundtrack. No music loads until the visitor opts in. The current track loads first, followed by the other track for a 2.4-second crossfade when the scene changes. Both MP3s in `assets/` use instrument samples from [Versilian Studios Chamber Orchestra Community Edition](https://github.com/sgossner/VSCO-2-CE).
 - The fonts and illustrations live in `assets/`. EB Garamond and DM Sans are bundled with their SIL Open Font Licenses. The day/night preference is the only setting saved locally. There are no tracking scripts or runtime requests to GitHub.
 
+The project viewer in `portfolio.js` loads screenshots on demand. The lossless WebP files `assets/sonar-wave.webp` and `assets/sonarvoice-voicefx.webp` come from the [SonarForge README](https://github.com/ethancooke/SonarForge/blob/main/Assets/sonar-wave-hero.png) and [SonarVoice README](https://github.com/ethancooke/SonarVoice/blob/main/Assets/sonarvoice-voicefx.png), respectively.
+
 ## Link previews and icons
 
 The homepage uses `https://tstr.icu/` for its canonical, Open Graph and profile URLs. If the domain changes, update the absolute URLs in `index.html`, `sitemap.xml` and `robots.txt` along with `CNAME`. Keep the profile metadata in sync with the public social links. The search description and the shorter social description are separate. Keep the Open Graph and X Card descriptions in sync.

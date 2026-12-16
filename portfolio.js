@@ -101,12 +101,32 @@ trackSection()
 const projects = [
   {
     type: 'Audio · Swift & Core Audio',
-    color: '#f8e4bd',
+    screenshot: {
+      src: 'assets/sonar-wave.webp',
+      width: 2130,
+      height: 1512,
+      alt: 'SonarForge showing the 16-band Sonar Wave preset over a live spectrum',
+    },
     description:
-      'I wanted the same headphone correction in every app. SonarForge uses Core Audio taps to process system output on Apple Silicon, so it works across music players, browsers, and calls.',
+      'I built a system-wide equalizer for macOS so I could tune my headphones once and use the same settings across music, calls, and games.',
     features: [
-      'Shape individual frequency bands while watching a live spectrum.',
-      'Import AutoEQ profiles for your headphones and compare two settings instantly.',
+      'Adjust individual bands while watching a live spectrum.',
+      'Import AutoEQ profiles for your headphones.',
+    ],
+  },
+  {
+    type: 'Voice · Swift & Core Audio',
+    screenshot: {
+      src: 'assets/sonarvoice-voicefx.webp',
+      width: 1960,
+      height: 1520,
+      alt: 'SonarVoice with the Colossal Titan preset, Voice Check and live pitch controls',
+    },
+    description:
+      'I built SonarVoice as the microphone companion to SonarForge. Choose a built-in mic, an external mic, or another audio input and use SonarVoice as a virtual mic in Zoom, Discord, OBS, etc.',
+    features: [
+      'Fine-tune your mic’s tone with parametric EQ.',
+      'Apply real-time voice effects, from Clean Broadcast to Ancient Dragon.',
     ],
   },
   {
@@ -140,8 +160,14 @@ function selectProject(index) {
   const name = card.querySelector('h3').textContent
   const preview = dialog.querySelector('.preview')
   const night = root.dataset.scene === 'night'
-  preview.style.backgroundColor = night ? 'var(--paper)' : data.color
-  preview.querySelector('img').src = card.querySelector(night ? '.art .night' : '.art .day').src
+  dialog.classList.toggle('showcase', !!data.screenshot)
+  if (data.screenshot) {
+    preview.style.backgroundColor = ''
+    Object.assign(shot.querySelector('img'), data.screenshot)
+  } else {
+    preview.style.backgroundColor = night ? 'var(--paper)' : data.color
+    preview.querySelector('img').src = card.querySelector(night ? '.art .night' : '.art .day').src
+  }
   dialog.querySelector('h3').textContent = name
   dialog.querySelector('p').textContent = data.description
   dialog.querySelector('.eyebrow').textContent = data.type
@@ -155,7 +181,7 @@ function selectProject(index) {
   dialog.querySelector('a').href = 'https://github.com/ethancooke/' + name
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!data.screenshot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     preview.querySelector('img').animate(
       [
         { opacity: 0, transform: 'translateY(8px) rotate(-4deg)' },
@@ -174,6 +200,30 @@ dialog.onkeydown = (event) => {
   if (event.key === 'ArrowRight') selectProject(selected + 1)
   if (event.key === 'ArrowLeft') selectProject(selected - 1)
 }
+const shot = dialog.querySelector('.screenshot')
+const viewer = document.querySelector('#screenshot')
+const viewport = viewer.querySelector('.magnifier')
+const image = viewport.querySelector('img')
+const zoom = viewer.querySelector('#zoom')
+shot.onclick = () => {
+  const { src, alt, width, height } = projects[selected].screenshot
+  viewer.querySelector('strong').textContent = cards[selected].querySelector('h3').textContent
+  image.alt = alt
+  image.style.setProperty('--ratio', width / height)
+  image.src = src
+  viewport.classList.remove('zoomed')
+  zoom.textContent = 'Zoom in'
+  viewer.showModal()
+}
+function toggleZoom(x = 0.5, y = 0.5) {
+  const enlarged = viewport.classList.toggle('zoomed')
+  zoom.textContent = enlarged ? 'Fit image' : 'Zoom in'
+  viewport.scrollLeft = x * image.width - viewport.clientWidth / 2
+  viewport.scrollTop = y * image.height - viewport.clientHeight / 2
+}
+zoom.onclick = () => toggleZoom()
+image.onclick = (event) => toggleZoom(event.offsetX / image.width, event.offsetY / image.height)
+
 document.querySelectorAll('[data-dialog]').forEach((button) => {
   button.onclick = () => {
     const target = document.getElementById(button.dataset.dialog)

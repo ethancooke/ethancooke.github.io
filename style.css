@@ -510,7 +510,7 @@ h2 svg:first-child {
 }
 .collection {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 54px auto 46px;
 }
 article {
@@ -518,7 +518,7 @@ article {
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding: 0 9% 10px;
+  padding: 0 7% 10px;
 }
 article + article {
   border-left: 1px solid var(--line);
@@ -544,6 +544,13 @@ article + article {
 .preview img {
   mix-blend-mode: multiply;
   filter: contrast(1.12) brightness(1.09);
+}
+.art.voice {
+  mix-blend-mode: normal;
+}
+.art.voice .day {
+  mix-blend-mode: normal;
+  filter: none;
 }
 [data-scene='night'] .art {
   mix-blend-mode: normal;
@@ -1122,6 +1129,164 @@ dialog::backdrop {
 #workshop .details {
   padding-top: 0;
 }
+/* Let the screenshot keep its original colours in either theme. */
+.screenshot,
+.showcase .preview > img {
+  display: none;
+}
+#project.showcase {
+  width: min(1080px, 94vw);
+  max-width: 94vw;
+}
+#project.showcase[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+}
+.showcase .preview {
+  --landscape: url(assets/road-day-960.webp);
+  background: var(--paper) var(--landscape) center bottom / cover;
+  padding: clamp(22px, 2.7vw, 34px);
+  border-right: 1px solid var(--line);
+}
+[data-scene='night'] .showcase .preview {
+  --landscape: url(assets/road-night-960.webp);
+}
+.showcase .screenshot {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  width: 100%;
+  cursor: zoom-in;
+  color: var(--ink);
+  border-radius: 12px;
+}
+.showcase .screenshot img {
+  filter: none;
+  mix-blend-mode: normal;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 15px 38px #09180f4d, 0 3px 8px #09180f38;
+  border-radius: 2.4% / 3.4%;
+  transition: transform 0.3s;
+}
+.screenshot span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2em;
+  padding: 7px 14px;
+  box-shadow: 0 3px 12px #071a1952;
+}
+.screenshot:is(:hover, :focus-visible) img {
+  transform: translateY(-3px);
+}
+.showcase .details {
+  align-self: center;
+  padding: 44px clamp(24px, 3vw, 40px) 32px;
+  font-size: 16px;
+}
+.showcase .eyebrow {
+  padding-right: 30px;
+  font-size: 11px;
+}
+.showcase h3 {
+  font-size: clamp(42px, 4.4vw, 58px);
+}
+.showcase .details ul {
+  list-style: none;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.showcase .details li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.45;
+}
+.showcase .details li::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 0.53em;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+#screenshot {
+  width: min(96vw, 1500px);
+  max-width: none;
+  max-height: 96dvh;
+  background: #161918;
+}
+#screenshot .toolbar {
+  justify-content: start;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+#zoom {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 10px;
+  font-weight: 600;
+}
+.magnifier {
+  overflow: auto;
+  max-height: calc(96dvh - 64px);
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}
+.magnifier img {
+  display: block;
+  margin: auto;
+  width: min(100%, (96dvh - 64px) * var(--ratio));
+  cursor: zoom-in;
+}
+.magnifier.zoomed img {
+  width: clamp(1100px, 165vw, 2130px);
+  cursor: zoom-out;
+}
+@media (max-width: 870px) {
+  #project.showcase {
+    width: min(530px, 94vw);
+  }
+  #project.showcase[open] {
+    display: block;
+  }
+  .showcase .preview {
+    padding: 24px 0 16px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .showcase .screenshot {
+    width: min(100% - 110px, max(190px, 42dvh));
+    gap: 12px;
+  }
+  .screenshot span {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  .showcase .preview .close {
+    top: 9px;
+    right: 9px;
+  }
+  .showcase .details {
+    padding: 20px 6% 24px;
+    font-size: 15px;
+  }
+  .showcase .details p {
+    margin-bottom: 16px;
+  }
+  .showcase .details ul {
+    padding-top: 15px;
+    margin-bottom: 20px;
+  }
+}
 @media (max-width: 1150px) {
   :root {
     --edge: 6vw;
@@ -1156,7 +1321,29 @@ dialog::backdrop {
     width: 92%;
   }
   article {
-    padding: 0 7%;
+    padding: 0 6%;
+  }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 32px auto;
+    row-gap: 42px;
+  }
+  article:nth-child(odd) {
+    border-left: none;
+  }
+  .art {
+    height: 136px;
+  }
+  article h3 {
+    margin: 0.32em 0 0.2em;
+  }
+  article p {
+    font-size: 16px;
+  }
+  article .text-link {
+    padding-top: 12px;
   }
 }
 @media (max-width: 950px) {
