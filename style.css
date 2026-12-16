@@ -1403,7 +1403,7 @@ dialog::backdrop {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  article.arrived {
+  article.arrived > * {
     animation: arrive 0.75s cubic-bezier(0.19, 0.7, 0.2, 1) backwards;
     animation-delay: var(--delay);
   }
