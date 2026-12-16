@@ -45,7 +45,7 @@
         if (localStorage.getItem('scene') === 'night') document.documentElement.dataset.scene = 'night'
       } catch {}
     </script>
-    <link rel="stylesheet" href="style.css?v=04abfd1" />
+    <link rel="stylesheet" href="style.css?v=35a3481" />
     <script defer src="portfolio.js?v=87d846f"></script>
     <script defer src="journey.js?v=843e84c"></script>
     <script defer src="garden.js?v=4b0c0b5"></script>
@@ -431,29 +431,47 @@
         </div>
       </section>
     </main>
-    <footer id="contact">
-      <h2>
-        <svg aria-hidden="true"><use href="#branch" /></svg>Get in touch<svg aria-hidden="true">
-          <use href="#branch" />
-        </svg>
-      </h2>
-      <p>Want to talk about a project or working together?</p>
-      <div class="connections">
-        <a href="https://www.linkedin.com/in/ethanrcooke/"
-          ><svg aria-hidden="true"><use href="#linkedin" /></svg>LinkedIn</a
-        >
-        <a href="https://x.com/EthanTestsLife"
-          ><svg aria-hidden="true"><use href="#x" /></svg>@EthanTestsLife</a
-        >
-        <a href="https://github.com/ethancooke"
-          ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
-        >
+    <footer id="contact" aria-label="Contact">
+      <div class="farewell">
+        <div class="valley" aria-hidden="true">
+          <template data-scene="day">
+            <picture class="day">
+              <source media="(max-width: 600px)" srcset="assets/road-day-960.webp" />
+              <img src="assets/road-day.webp" alt="" loading="lazy" fetchpriority="low" />
+            </picture>
+          </template>
+          <template data-scene="night">
+            <picture class="night">
+              <source media="(max-width: 600px)" srcset="assets/road-night-960.webp" />
+              <img src="assets/road-night.webp" alt="" loading="lazy" fetchpriority="low" />
+            </picture>
+          </template>
+          <noscript><img src="assets/road-day.webp" alt="" loading="lazy" /></noscript>
+        </div>
+        <div class="eyebrow">
+          <svg aria-hidden="true"><use href="#branch" /></svg>
+          Get in touch
+          <svg aria-hidden="true"><use href="#branch" /></svg>
+        </div>
+        <h2>The road goes ever on.</h2>
+        <p>Have a project in mind?<br />Let’s talk about building it together.</p>
+        <div class="connections">
+          <a class="button primary" href="https://www.linkedin.com/in/ethanrcooke/">
+            <svg aria-hidden="true"><use href="#linkedin" /></svg>
+            <span><span class="connect-prefix">Connect on </span>LinkedIn</span>
+          </a>
+          <a href="https://x.com/EthanTestsLife" aria-label="EthanTestsLife on X">
+            <svg aria-hidden="true"><use href="#x" /></svg>@EthanTestsLife
+          </a>
+          <a href="https://github.com/ethancooke">
+            <svg aria-hidden="true"><use href="#github" /></svg>GitHub
+          </a>
+        </div>
       </div>
       <div class="end">
-        <span>© Ethan Cooke</span
-        ><a href="#home"
-          >Back to top <svg aria-hidden="true"><use href="#right" /></svg
-        ></a>
+        <span>© Ethan Cooke</span>
+        <img src="assets/mark.svg" alt="" width="52" height="36" />
+        <a href="#home">Back to top <svg aria-hidden="true"><use href="#right" /></svg></a>
       </div>
     </footer>
 
