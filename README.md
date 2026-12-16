@@ -7,7 +7,8 @@ Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Ope
 - In `index.html`, edit the introduction, project summaries, career milestones and contact links. Each project heading uses the exact GitHub repository name.
 - In `portfolio.js`, keep the project details in the same order as the cards in the HTML. This file handles navigation, dialogs, and switching between the two illustrations.
 - In `style.css`, adjust the palette, typography, and responsive layouts. The transparent button over the door moves with the landscape.
-- In `garden.js`, adjust the leaves and fireflies. Animation stops when the scene is out of view or the visitor requests reduced motion.
+- In `garden.js`, the butterfly, birds, shooting star, chimney smoke, windows, and river use the illustration’s 960 × 540 coordinates. Leaves and fireflies use the visible canvas. The canvas pauses offscreen, in hidden tabs, and when visitors request reduced motion.
+- In `journey.js`, each map layout uses its SVG coordinates for the river, windows and castle flags. The shimmer travels the final `lastLeg` units of the SVG route, starting at Skydance. The map stays read-only and supports reduced motion.
 - The speaker button in `garden.js` starts the looping soundtrack. No music loads until the visitor opts in. The current track loads first, followed by the other track for a 2.4-second crossfade when the scene changes. Both MP3s in `assets/` use instrument samples from [Versilian Studios Chamber Orchestra Community Edition](https://github.com/sgossner/VSCO-2-CE).
 - The fonts and illustrations live in `assets/`. EB Garamond and DM Sans are bundled with their SIL Open Font Licenses. The day/night preference is the only setting saved locally. There are no tracking scripts or runtime requests to GitHub.
 

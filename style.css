@@ -612,6 +612,7 @@ article .text-link::after {
   --label-shadow: #02171f;
   --label-wash: 7 41 49;
 }
+.terrain,
 .journey picture,
 .journey img,
 .trail {
@@ -621,12 +622,14 @@ article .text-link::after {
   height: 100%;
   pointer-events: none;
 }
-.journey picture {
-  transition: opacity 0.5s;
+.terrain {
   mask-image:
     linear-gradient(to right, transparent, black 3%, black 97%, transparent),
     linear-gradient(transparent, black 6%, black 94%, transparent);
   mask-composite: intersect;
+}
+.journey picture {
+  transition: opacity 0.5s;
 }
 [data-scene='night'] .journey .day {
   opacity: 0;

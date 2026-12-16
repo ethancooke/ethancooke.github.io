@@ -45,9 +45,10 @@
         if (localStorage.getItem('scene') === 'night') document.documentElement.dataset.scene = 'night'
       } catch {}
     </script>
-    <link rel="stylesheet" href="style.css?v=a7922d3" />
+    <link rel="stylesheet" href="style.css?v=04abfd1" />
     <script defer src="portfolio.js?v=87d846f"></script>
-    <script defer src="garden.js?v=2"></script>
+    <script defer src="journey.js?v=843e84c"></script>
+    <script defer src="garden.js?v=4b0c0b5"></script>
   </head>
   <body>
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -313,91 +314,94 @@
           </svg>
         </h2>
         <div class="journey">
-          <template data-scene="day">
-            <picture class="day">
-              <source media="(max-width: 480px)" srcset="assets/journey-portrait-640.webp" />
-              <source media="(max-width: 760px)" srcset="assets/journey-portrait.webp" />
-              <img src="assets/journey.webp" alt="" loading="lazy" fetchpriority="low" />
-            </picture>
-          </template>
-          <template data-scene="night">
-            <picture class="night">
-              <source media="(max-width: 480px)" srcset="assets/journey-portrait-night-640.webp" />
-              <source media="(max-width: 760px)" srcset="assets/journey-portrait-night.webp" />
-              <img src="assets/journey-night.webp" alt="" loading="lazy" fetchpriority="low" />
-            </picture>
-          </template>
-          <noscript>
-            <picture>
-              <source media="(max-width: 760px)" srcset="assets/journey-portrait.webp" />
-              <img src="assets/journey.webp" alt="" loading="lazy" />
-            </picture>
-          </noscript>
-          <svg class="trail landscape" aria-hidden="true" viewBox="0 0 1922 818">
-            <defs>
-              <path
-                id="overland"
-                d="M430 749 C460 675 560 671 540 545
-                C522 468 334 494 352 369
-                C409 403 432 378 485 403 C556 433 612 365 689 399
-                S769 433 825 417 Q871 404 946 426 T1077 428 L1110 422
-                C1190 408 1252 482 1330 430 Q1370 397 1431 389
-                C1477 382 1518 399 1544 378
-                C1570 356 1542 332 1615 316 S1707 270 1622 251
-                C1547 235 1538 223 1627 207"
+          <div class="terrain" aria-hidden="true">
+            <template data-scene="day">
+              <picture class="day">
+                <source media="(max-width: 480px)" srcset="assets/journey-portrait-640.webp" />
+                <source media="(max-width: 760px)" srcset="assets/journey-portrait.webp" />
+                <img src="assets/journey.webp" alt="" loading="lazy" fetchpriority="low" />
+              </picture>
+            </template>
+            <template data-scene="night">
+              <picture class="night">
+                <source media="(max-width: 480px)" srcset="assets/journey-portrait-night-640.webp" />
+                <source media="(max-width: 760px)" srcset="assets/journey-portrait-night.webp" />
+                <img src="assets/journey-night.webp" alt="" loading="lazy" fetchpriority="low" />
+              </picture>
+            </template>
+            <noscript>
+              <picture>
+                <source media="(max-width: 760px)" srcset="assets/journey-portrait.webp" />
+                <img src="assets/journey.webp" alt="" loading="lazy" />
+              </picture>
+            </noscript>
+            <svg class="trail landscape" aria-hidden="true" viewBox="0 0 1922 818">
+              <defs>
+                <path
+                  id="overland"
+                  d="M430 749 C460 675 560 671 540 545
+                  C522 468 334 494 352 369
+                  C409 403 432 378 485 403 C556 433 612 365 689 399
+                  S769 433 825 417 Q871 404 946 426 T1077 428 L1110 422
+                  C1190 408 1252 482 1330 430 Q1370 397 1431 389
+                  C1477 382 1518 399 1544 378
+                  C1570 356 1542 332 1615 316 S1707 270 1622 251
+                  C1547 235 1538 223 1627 207"
+                />
+                <linearGradient
+                  id="overland-fade"
+                  gradientUnits="userSpaceOnUse"
+                  x1="0" y1="369" x2="0" y2="207"
+                >
+                  <stop offset="0" stop-color="currentColor" />
+                  <stop offset="0.6" stop-color="currentColor" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                </linearGradient>
+                <mask id="overland-ink">
+                  <use href="#overland" class="ink" />
+                </mask>
+              </defs>
+              <use
+                href="#overland"
+                class="road"
+                stroke="url(#overland-fade)"
+                mask="url(#overland-ink)"
               />
-              <linearGradient
-                id="overland-fade"
-                gradientUnits="userSpaceOnUse"
-                x1="0" y1="369" x2="0" y2="207"
-              >
-                <stop offset="0" stop-color="currentColor" />
-                <stop offset="0.6" stop-color="currentColor" stop-opacity="0.55" />
-                <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-              </linearGradient>
-              <mask id="overland-ink">
-                <use href="#overland" class="ink" />
-              </mask>
-            </defs>
-            <use
-              href="#overland"
-              class="road"
-              stroke="url(#overland-fade)"
-              mask="url(#overland-ink)"
-            />
-          </svg>
-          <svg class="trail portrait" aria-hidden="true" viewBox="0 0 866 1817">
-            <defs>
-              <path
-                id="valley"
-                d="M242 261 C235 316 119 307 126 396
-                C135 459 259 482 349 485 S577 530 586 602
-                C590 700 453 718 374 745 S218 830 216 898
-                C222 1004 371 954 406 1060 Q416 1139 518 1168 T635 1278
-                C632 1388 356 1385 356 1506
-                C355 1558 407 1574 458 1592
-                C494 1605 527 1614 560 1641"
+            </svg>
+            <svg class="trail portrait" aria-hidden="true" viewBox="0 0 866 1817">
+              <defs>
+                <path
+                  id="valley"
+                  d="M242 261 C235 316 119 307 126 396
+                  C135 459 259 482 349 485 S577 530 586 602
+                  C590 700 453 718 374 745 S218 830 216 898
+                  C222 1004 371 954 406 1060 Q416 1139 518 1168 T635 1278
+                  C632 1388 356 1385 356 1506
+                  C355 1558 407 1574 458 1592
+                  C494 1605 527 1614 560 1641"
+                />
+                <linearGradient
+                  id="valley-fade"
+                  gradientUnits="userSpaceOnUse"
+                  x1="0" y1="1592" x2="0" y2="1641"
+                >
+                  <stop offset="0" stop-color="currentColor" />
+                  <stop offset="0.6" stop-color="currentColor" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                </linearGradient>
+                <mask id="valley-ink">
+                  <use href="#valley" class="ink" />
+                </mask>
+              </defs>
+              <use
+                href="#valley"
+                class="road"
+                stroke="url(#valley-fade)"
+                mask="url(#valley-ink)"
               />
-              <linearGradient
-                id="valley-fade"
-                gradientUnits="userSpaceOnUse"
-                x1="0" y1="1592" x2="0" y2="1641"
-              >
-                <stop offset="0" stop-color="currentColor" />
-                <stop offset="0.6" stop-color="currentColor" stop-opacity="0.55" />
-                <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-              </linearGradient>
-              <mask id="valley-ink">
-                <use href="#valley" class="ink" />
-              </mask>
-            </defs>
-            <use
-              href="#valley"
-              class="road"
-              stroke="url(#valley-fade)"
-              mask="url(#valley-ink)"
-            />
-          </svg>
+            </svg>
+            <canvas></canvas>
+          </div>
           <ol role="list" aria-label="Career milestones">
             <li class="stop college">
               <span class="map-label">Algonquin College</span>
