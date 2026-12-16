@@ -1,28 +1,49 @@
 const root = document.documentElement
 const theme = document.querySelector('#theme')
 // Keep both layers in paint order for the crossfade, but only request a scene when needed.
-function loadScene(name) {
-  document.querySelectorAll(`template[data-scene="${name}"]`).forEach((template) => {
+function loadScene(name, scope = document) {
+  scope.querySelectorAll(`template[data-scene="${name}"]`).forEach((template) => {
+    if (template.closest('[data-deferred]')) return
     template.replaceWith(template.content)
   })
-  return document.querySelector('.scene .' + name)
+}
+// Native lazy loading can fetch the entire page on first paint. Give the two large
+// landscapes a shorter lead and keep their space reserved in CSS.
+const landscapes = document.querySelectorAll('[data-deferred]')
+if ('IntersectionObserver' in window) {
+  const approaching = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      approaching.unobserve(entry.target)
+      entry.target.removeAttribute('data-deferred')
+      loadScene(root.dataset.scene || 'day', entry.target)
+    }
+  }, { rootMargin: '400px 0px' })
+  landscapes.forEach((element) => approaching.observe(element))
+} else {
+  landscapes.forEach((element) => element.removeAttribute('data-deferred'))
 }
 loadScene(root.dataset.scene || 'day')
 function syncTheme() {
   const label = root.dataset.scene === 'night' ? 'Switch to day' : 'Switch to night'
   theme.title = label
   theme.setAttribute('aria-label', label)
+  const paper = getComputedStyle(root).getPropertyValue('--paper').trim()
+  document.querySelector('meta[name="theme-color"]').content = paper
 }
 syncTheme()
 theme.onclick = async () => {
   const next = root.dataset.scene === 'night' ? 'day' : 'night'
-  const image = loadScene(next)
+  loadScene(next)
+  const image = document.querySelector('.scene .' + next)
   try {
     await image.decode()
   } catch {
     if (!image.naturalWidth) return
   }
   root.dataset.scene = next
+  // A landscape may have entered the viewport while the hillside was decoding.
+  loadScene(next)
   try {
     localStorage.setItem('scene', root.dataset.scene)
   } catch {}
@@ -120,7 +141,7 @@ function selectProject(index) {
   const preview = dialog.querySelector('.preview')
   const night = root.dataset.scene === 'night'
   preview.style.backgroundColor = night ? 'var(--paper)' : data.color
-  preview.querySelector('img').src = card.querySelector(night ? '.art .night' : '.art img').src
+  preview.querySelector('img').src = card.querySelector(night ? '.art .night' : '.art .day').src
   dialog.querySelector('h3').textContent = name
   dialog.querySelector('p').textContent = data.description
   dialog.querySelector('.eyebrow').textContent = data.type

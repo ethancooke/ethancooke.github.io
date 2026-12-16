@@ -5,7 +5,7 @@ Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Ope
 ## Editing
 
 - In `index.html`, edit the introduction, project summaries, career milestones and contact links. Each project heading uses the exact GitHub repository name.
-- In `portfolio.js`, keep the project details in the same order as the cards in the HTML. This file handles navigation, dialogs, and switching between the two illustrations.
+- In `portfolio.js`, keep the project details in the same order as the cards in the HTML. The page loads only the selected theme at first. The map and footer paintings load within 400 pixels of the viewport. Keep the hillside preload in the page head in sync with the hero image sources.
 - In `style.css`, adjust the palette, typography, and responsive layouts. The transparent button over the door moves with the landscape.
 - In `garden.js`, the butterfly, birds, shooting star, chimney smoke, windows, and river use the illustration’s 960 × 540 coordinates. Leaves and fireflies use the visible canvas. The canvas pauses offscreen, in hidden tabs, and when visitors request reduced motion.
 - In `journey.js`, each map layout uses its SVG coordinates for the river, windows and castle flags. The shimmer travels the final `lastLeg` units of the SVG route, starting at Skydance. The map stays read-only and supports reduced motion.
@@ -14,7 +14,7 @@ Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Ope
 
 ## Link previews and icons
 
-The homepage uses `https://tstr.icu/` for its canonical and Open Graph URLs. If the domain changes, update the absolute URLs in `index.html` along with `CNAME`. The search description and the shorter social description are separate. Keep the Open Graph and X Card descriptions in sync.
+The homepage uses `https://tstr.icu/` for its canonical, Open Graph and profile URLs. If the domain changes, update the absolute URLs in `index.html`, `sitemap.xml` and `robots.txt` along with `CNAME`. Keep the profile metadata in sync with the public social links. The search description and the shorter social description are separate. Keep the Open Graph and X Card descriptions in sync.
 
 - `assets/share.jpg` is the 1200 × 630 daytime share card. Its text is part of the image.
 - `apple-touch-icon.png` is a 180 × 180 version of the mountain mark on a solid background.

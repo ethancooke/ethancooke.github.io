@@ -2,6 +2,7 @@
 ;(() => {
   const canvas = document.querySelector('.hero canvas')
   const context = canvas.getContext('2d')
+  if (!context || !window.ResizeObserver || !window.IntersectionObserver) return
   const hero = canvas.parentElement
   const scene = hero.querySelector('.scene')
   const intro = hero.querySelector('.intro p')
@@ -37,6 +38,7 @@
     size: 0.7 + random() * 1.35,
   }))
   function resize() {
+    if (!visible || document.hidden || reduced.matches) return
     const frame = canvas.getBoundingClientRect()
     const art = scene.getBoundingClientRect()
     width = frame.width
@@ -62,8 +64,8 @@
   }
   const observer = new ResizeObserver(resize)
   for (const element of [canvas, scene, intro, action]) observer.observe(element)
-  resize()
   hero.addEventListener('pointermove', (event) => {
+    if (!visible || reduced.matches) return
     const rect = canvas.getBoundingClientRect()
     pointer.x = event.clientX - rect.left
     pointer.y = event.clientY - rect.top
@@ -332,9 +334,13 @@
   function sync() {
     cancelAnimationFrame(request)
     if (visible && !document.hidden && !reduced.matches) {
+      resize()
+      dusk = Number(document.documentElement.dataset.scene === 'night')
       previous = performance.now()
       request = requestAnimationFrame(render)
-    } else context.clearRect(0, 0, width, height)
+    } else {
+      canvas.width = canvas.height = 0
+    }
   }
   reduced.addEventListener('change', sync)
   document.addEventListener('visibilitychange', sync)

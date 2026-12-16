@@ -276,21 +276,28 @@ canvas {
   height: 100%;
   pointer-events: none;
 }
-.scene img {
-  object-fit: fill;
-}
+/* Crop at the hero edges so the painting, door and canvas keep one aspect ratio. */
 @media (min-width: 761px) {
   .scene {
-    top: -8%;
-    height: 108%;
+    top: -11%;
+    height: auto;
+    bottom: auto;
+    aspect-ratio: 1672 / 941;
     width: 105%;
   }
 }
-@media (min-width: 761px) and (max-width: 960px) {
+@media (min-width: 761px) and (max-width: 1150px) {
   .scene {
-    top: -9%;
-    height: 109%;
-    width: 110%;
+    top: auto;
+    bottom: 0;
+    width: 107%;
+    /* Soften the branch tips where they meet the heading on tablets. */
+    mask-image: radial-gradient(ellipse 16% 25% at 34% 12%, #0001 32%, #000 94%);
+  }
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  .scene {
+    width: 112%;
   }
 }
 .night {
@@ -533,7 +540,7 @@ article + article {
   position: absolute;
   transition: opacity 0.5s;
 }
-.art img:first-child,
+.art .day,
 .preview img {
   mix-blend-mode: multiply;
   filter: contrast(1.12) brightness(1.09);
@@ -541,7 +548,7 @@ article + article {
 [data-scene='night'] .art {
   mix-blend-mode: normal;
 }
-[data-scene='night'] .art img:first-child {
+[data-scene='night'] .art .day {
   opacity: 0;
 }
 [data-scene='night'] .preview img {
@@ -1038,6 +1045,7 @@ footer p {
 /* Dialogs */
 html:has(dialog[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 dialog {
   padding: 0;
@@ -1161,6 +1169,9 @@ dialog::backdrop {
   }
   .hero {
     height: 63vw;
+  }
+  .intro {
+    top: 35%;
   }
   .intro p {
     font-size: 16px;

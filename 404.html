@@ -4,15 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fcf6e7" />
     <title>404 · Page not found · Ethan Cooke</title>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <script>
       try {
-        if (localStorage.getItem('scene') === 'night') document.documentElement.dataset.scene = 'night'
+        if (localStorage.getItem('scene') === 'night') {
+          document.documentElement.dataset.scene = 'night'
+          document.querySelector('meta[name="theme-color"]').content = '#10272c'
+        }
       } catch {}
     </script>
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/style.css?v=453bffb" />
     <style>
       body {
         min-height: 100vh;
@@ -33,8 +37,7 @@
         mask-image: radial-gradient(ellipse at center, transparent 19%, #0001 33%, #000 70%);
       }
       [data-scene='night'] body::before {
-        opacity: 0.65;
-        filter: sepia(0.5) hue-rotate(135deg) brightness(0.6);
+        background-image: url('/assets/journey-night.webp');
       }
       main {
         animation: enter 0.65s both;
@@ -99,8 +102,19 @@
           background-image: url('/assets/journey-portrait.webp');
           mask-image: radial-gradient(ellipse at center, transparent 24%, #0001 40%, #000 74%);
         }
+        [data-scene='night'] body::before {
+          background-image: url('/assets/journey-portrait-night.webp');
+        }
         h1 {
           font-size: 15vw;
+        }
+      }
+      @media (max-aspect-ratio: 1/1) and (max-width: 480px) {
+        body::before {
+          background-image: url('/assets/journey-portrait-640.webp');
+        }
+        [data-scene='night'] body::before {
+          background-image: url('/assets/journey-portrait-night-640.webp');
         }
       }
       @media (max-height: 540px), (max-width: 540px) {

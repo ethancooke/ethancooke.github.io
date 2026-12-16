@@ -3,6 +3,7 @@
   const map = document.querySelector('.journey')
   const canvas = map.querySelector('canvas')
   const ctx = canvas.getContext('2d')
+  if (!ctx || !window.ResizeObserver || !window.IntersectionObserver) return
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const portrait = matchMedia('(max-width: 760px)')
   const layouts = {
@@ -232,6 +233,7 @@
     cancelAnimationFrame(frame)
     if (visible && !document.hidden && !reduced.matches) {
       resize()
+      darkness = Number(document.documentElement.dataset.scene === 'night')
       previous = performance.now()
       frame = requestAnimationFrame(render)
     } else {
