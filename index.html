@@ -35,13 +35,13 @@
       property="og:description"
       content="Forger of build systems, whittler of tools, and weaver of continuous paths."
     />
-    <meta property="og:image" content="https://tstr.icu/assets/share.jpg" />
+    <meta property="og:image" content="https://tstr.icu/assets/share.jpg?v=7355d17" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="“Ethan Cooke · Senior Software Developer” above a sunlit hillside home with a round green door."
+      content="“Ethan Cooke · Senior Software Developer” beside a hillside workshop with a round green door and brass instruments."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@EthanTestsLife" />
@@ -50,15 +50,15 @@
       name="twitter:description"
       content="Forger of build systems, whittler of tools, and weaver of continuous paths."
     />
-    <meta name="twitter:image" content="https://tstr.icu/assets/share.jpg" />
+    <meta name="twitter:image" content="https://tstr.icu/assets/share.jpg?v=7355d17" />
     <meta
       name="twitter:image:alt"
-      content="“Ethan Cooke · Senior Software Developer” above a sunlit hillside home with a round green door."
+      content="“Ethan Cooke · Senior Software Developer” beside a hillside workshop with a round green door and brass instruments."
     />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/eb-garamond.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=ae8b976" />
+    <link rel="icon" href="assets/mark.svg?v=598939c" type="image/svg+xml" />
+    <link rel="preload" href="assets/literata.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
         if (localStorage.getItem('scene') === 'night') {
@@ -67,7 +67,7 @@
         }
       } catch {}
       // Start only the chosen hillside before the deferred scripts and scene templates load.
-      const hill = document.documentElement.dataset.scene === 'night' ? 'evening' : 'hillside'
+      const hill = document.documentElement.dataset.scene === 'night' ? 'workbench-night' : 'workbench-day'
       const preload = document.createElement('link')
       preload.rel = 'preload'
       preload.as = 'image'
@@ -75,7 +75,7 @@
       preload.href = 'assets/' + hill + (matchMedia('(max-width: 600px)').matches ? '-960' : '') + '.webp'
       document.head.append(preload)
     </script>
-    <link rel="stylesheet" href="style.css?v=868cd95" />
+    <link rel="stylesheet" href="style.css?v=b73ecd6" />
     <noscript>
       <style>
         #theme, #menu, #audio, .door, [data-project] { display: none; }
@@ -148,7 +148,7 @@
     <header>
       <div class="bar">
         <a class="brand" href="#home"
-          ><img src="assets/mark.svg" alt="" width="68" height="48" />Ethan Cooke</a
+          ><img src="assets/mark.svg?v=598939c" alt="" width="48" height="48" />Ethan Cooke</a
         >
         <nav id="navigation" aria-label="Main">
           <a href="#home" aria-current="location">Home</a>
@@ -183,20 +183,20 @@
         <div class="scene">
           <template data-scene="day">
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/hillside-960.webp" />
-              <img class="day" src="assets/hillside.webp" alt="" fetchpriority="high" />
+              <source media="(max-width: 600px)" srcset="assets/workbench-day-960.webp" />
+              <img class="day" src="assets/workbench-day.webp" alt="" fetchpriority="high" />
             </picture>
           </template>
           <template data-scene="night">
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/evening-960.webp" />
-              <img class="night" src="assets/evening.webp" alt="" fetchpriority="high" />
+              <source media="(max-width: 600px)" srcset="assets/workbench-night-960.webp" />
+              <img class="night" src="assets/workbench-night.webp" alt="" fetchpriority="high" />
             </picture>
           </template>
           <noscript>
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/hillside-960.webp" />
-              <img src="assets/hillside.webp" alt="" />
+              <source media="(max-width: 600px)" srcset="assets/workbench-day-960.webp" />
+              <img src="assets/workbench-day.webp" alt="" />
             </picture>
           </noscript>
           <div class="lantern"></div>
@@ -243,7 +243,7 @@
         </h2>
         <div class="collection">
           <article>
-            <div class="art">
+            <div class="art gramophone">
               <template data-scene="day">
                 <img
                   class="day"
@@ -283,7 +283,7 @@
             </noscript>
           </article>
           <article>
-            <div class="art voice">
+            <div class="art">
               <template data-scene="day">
                 <img
                   class="day"
@@ -327,20 +327,20 @@
               <template data-scene="day">
                 <img
                   class="day"
-                  src="assets/map.webp"
-                  srcset="assets/map-320.webp 320w, assets/map.webp 480w"
+                  src="assets/microscope.webp"
+                  srcset="assets/microscope-320.webp 320w, assets/microscope.webp 480w"
                   sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
                   alt=""
                   loading="lazy"
                   fetchpriority="low"
                 />
               </template>
-              <noscript><img class="day" src="assets/map-320.webp" alt="" loading="lazy" /></noscript>
+              <noscript><img class="day" src="assets/microscope-320.webp" alt="" loading="lazy" /></noscript>
               <template data-scene="night">
                 <img
                   class="night"
-                  src="assets/map-night.webp"
-                  srcset="assets/map-night-320.webp 320w, assets/map-night.webp 480w"
+                  src="assets/microscope-night.webp"
+                  srcset="assets/microscope-night-320.webp 320w, assets/microscope-night.webp 480w"
                   sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
                   alt=""
                   loading="lazy"
@@ -370,20 +370,20 @@
               <template data-scene="day">
                 <img
                   class="day"
-                  src="assets/chest.webp"
-                  srcset="assets/chest-320.webp 320w, assets/chest.webp 480w"
+                  src="assets/tape-reader.webp"
+                  srcset="assets/tape-reader-320.webp 320w, assets/tape-reader.webp 480w"
                   sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
                   alt=""
                   loading="lazy"
                   fetchpriority="low"
                 />
               </template>
-              <noscript><img class="day" src="assets/chest-320.webp" alt="" loading="lazy" /></noscript>
+              <noscript><img class="day" src="assets/tape-reader-320.webp" alt="" loading="lazy" /></noscript>
               <template data-scene="night">
                 <img
                   class="night"
-                  src="assets/chest-night.webp"
-                  srcset="assets/chest-night-320.webp 320w, assets/chest-night.webp 480w"
+                  src="assets/tape-reader-night.webp"
+                  srcset="assets/tape-reader-night-320.webp 320w, assets/tape-reader-night.webp 480w"
                   sizes="(max-width: 1170px) 164px, (max-width: 1640px) 14vw, 230px"
                   alt=""
                   loading="lazy"
@@ -577,7 +577,7 @@
       </div>
       <div class="end">
         <span>© Ethan Cooke</span>
-        <img src="assets/mark.svg" alt="" width="52" height="36" />
+        <img src="assets/mark.svg?v=598939c" alt="" width="40" height="40" />
         <a href="#home">Back to top <svg aria-hidden="true"><use href="#right" /></svg></a>
       </div>
     </footer>
