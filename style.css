@@ -357,7 +357,7 @@ canvas {
 }
 .intro {
   position: absolute;
-  top: 33%;
+  top: 35%;
   left: var(--edge);
   transform: translateY(-50%);
   width: max-content;
@@ -413,8 +413,26 @@ h1 {
   letter-spacing: -0.014em;
   text-wrap: balance;
 }
+.expertise {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 1em;
+  color: var(--ink);
+  font-size: clamp(13px, 1.1vw, 20px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.expertise i {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 800;
+}
+.expertise span i {
+  margin: 0 0.16em;
+}
 .actions {
-  margin-top: clamp(24px, 2.1vw, 44px);
+  margin-top: clamp(20px, 1.8vw, 40px);
   gap: 16px;
 }
 .button,
@@ -1296,9 +1314,6 @@ dialog::backdrop {
   .button {
     padding: 0.8em 1.15em;
   }
-  .intro {
-    top: 33.5%;
-  }
   .section {
     width: 92%;
   }
@@ -1340,7 +1355,7 @@ dialog::backdrop {
     height: 63vw;
   }
   .intro {
-    top: 35%;
+    top: 37%;
   }
   .intro p {
     font-size: 16px;
@@ -1367,6 +1382,16 @@ dialog::backdrop {
   }
   article p {
     font-size: 16px;
+  }
+  .expertise {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 0.8em;
+    font-size: 14px;
+  }
+  .expertise > i {
+    display: none;
   }
 }
 @media (max-width: 760px) {
@@ -1454,8 +1479,12 @@ dialog::backdrop {
     margin: auto;
     font-size: clamp(15px, 4.2vw, 18px);
   }
+  .expertise {
+    align-items: center;
+    font-size: clamp(13px, 3.6vw, 15px);
+  }
   .actions {
-    margin-top: 22px;
+    margin-top: 20px;
     gap: 12px;
   }
   .actions .button {

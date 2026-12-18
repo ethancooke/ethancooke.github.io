@@ -5,7 +5,7 @@
   if (!context || !window.ResizeObserver || !window.IntersectionObserver) return
   const hero = canvas.parentElement
   const scene = hero.querySelector('.scene')
-  const intro = hero.querySelector('.intro p')
+  const intro = hero.querySelector('.expertise')
   const action = hero.querySelector('.actions a')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const smallScreen = matchMedia('(max-width:760px)')
