@@ -224,6 +224,15 @@ function toggleZoom(x = 0.5, y = 0.5) {
 zoom.onclick = () => toggleZoom()
 image.onclick = (event) => toggleZoom(event.offsetX / image.width, event.offsetY / image.height)
 
+// The book compares both paintings without switching the site's theme or soundtrack.
+const daylight = document.querySelector('.garden-compare input')
+function compareGarden() {
+  daylight.parentElement.style.setProperty('--split', daylight.value + '%')
+  daylight.setAttribute('aria-valuetext', daylight.value + '% day, ' + (100 - daylight.value) + '% night')
+}
+daylight.oninput = compareGarden
+compareGarden()
+
 document.querySelectorAll('[data-dialog]').forEach((button) => {
   button.onclick = () => {
     const target = document.getElementById(button.dataset.dialog)
