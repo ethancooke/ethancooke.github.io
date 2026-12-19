@@ -131,7 +131,12 @@ const projects = [
   },
   {
     type: 'Build tools · Swift & SQLite',
-    color: '#e0edda',
+    screenshot: {
+      src: 'assets/gradlelens-trends.webp',
+      width: 2344,
+      height: 1352,
+      alt: 'GradleLens charting median, 90th and 99th percentile build times for simulated Gradle runs',
+    },
     description:
       'When a build gets slower, GradleLens shows where the extra time went. It reads local Gradle profile reports and indexes them in SQLite without running a build or uploading your data.',
     features: [

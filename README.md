@@ -16,6 +16,7 @@ The project viewer in `portfolio.js` loads lossless WebP screenshots on demand. 
 
 - [SonarForge](https://github.com/ethancooke/SonarForge/blob/main/Assets/sonar-wave-hero.png) → `assets/sonar-wave.webp`
 - [SonarVoice](https://github.com/ethancooke/SonarVoice/blob/main/Assets/sonarvoice-voicefx.png) → `assets/sonarvoice-voicefx.webp`
+- [GradleLens](https://github.com/ethancooke/GradleLens/blob/main/docs/images/trends-dark.png) → `assets/gradlelens-trends.webp`
 - [RecoverD](https://github.com/ethancooke/RecoverD/blob/main/screenshot.png) → `assets/recoverd.webp`
 
 ## Link previews and icons
