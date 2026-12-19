@@ -141,7 +141,12 @@ const projects = [
   },
   {
     type: 'File recovery · SwiftUI',
-    color: '#f7dfc7',
+    screenshot: {
+      src: 'assets/recoverd.webp',
+      width: 1736,
+      height: 1228,
+      alt: 'RecoverD running a Deep Scan with file type filters and results marked Deleted, Existing or By signature',
+    },
     description:
       'RecoverD scans external storage for deleted files. It keeps the results in memory until you choose which files to export to your Mac.',
     features: [
@@ -160,6 +165,10 @@ function selectProject(index) {
   const name = card.querySelector('h3').textContent
   const preview = dialog.querySelector('.preview')
   const night = root.dataset.scene === 'night'
+  // Keep arrow-key navigation active when the next project hides the screenshot button.
+  if (!data.screenshot && document.activeElement === shot) {
+    dialog.querySelector('.close').focus({ preventScroll: true })
+  }
   dialog.classList.toggle('showcase', !!data.screenshot)
   if (data.screenshot) {
     preview.style.backgroundColor = ''

@@ -12,7 +12,11 @@ Run `npm start` here, or use `python3 -m http.server 4173 --bind 127.0.0.1`. Ope
 - The speaker button in `garden.js` starts the looping soundtrack. No music loads until the visitor opts in. The current track loads first, followed by the other track for a 2.4-second crossfade when the scene changes. Both MP3s in `assets/` use instrument samples from [Versilian Studios Chamber Orchestra Community Edition](https://github.com/sgossner/VSCO-2-CE).
 - The fonts and illustrations live in `assets/`. Literata and Hanken Grotesk are bundled with their SIL Open Font Licenses. The day/night preference is the only setting saved locally. There are no tracking scripts or runtime requests to GitHub.
 
-The project viewer in `portfolio.js` loads screenshots on demand. The lossless WebP files `assets/sonar-wave.webp` and `assets/sonarvoice-voicefx.webp` come from the [SonarForge README](https://github.com/ethancooke/SonarForge/blob/main/Assets/sonar-wave-hero.png) and [SonarVoice README](https://github.com/ethancooke/SonarVoice/blob/main/Assets/sonarvoice-voicefx.png), respectively.
+The project viewer in `portfolio.js` loads lossless WebP screenshots on demand. Each comes from the project's README.
+
+- [SonarForge](https://github.com/ethancooke/SonarForge/blob/main/Assets/sonar-wave-hero.png) → `assets/sonar-wave.webp`
+- [SonarVoice](https://github.com/ethancooke/SonarVoice/blob/main/Assets/sonarvoice-voicefx.png) → `assets/sonarvoice-voicefx.webp`
+- [RecoverD](https://github.com/ethancooke/RecoverD/blob/main/screenshot.png) → `assets/recoverd.webp`
 
 ## Link previews and icons
 
