@@ -246,6 +246,26 @@ document.querySelectorAll('dialog').forEach((modal) => {
   }
 })
 
+// A dialog can restore both hover and focus to its opener. Light the artwork
+// only on actual pointer movement or fresh keyboard navigation.
+for (const button of document.querySelectorAll('.scene button')) {
+  button.onpointermove = (event) => {
+    if (event.pointerType !== 'touch') button.classList.add('pointed')
+  }
+  button.onpointerleave = () => button.classList.remove('pointed')
+}
+document.querySelector('.scene').addEventListener('click', (event) => {
+  const button = event.target.closest('button')
+  if (!button) return
+  button.classList.remove('pointed')
+  const modal = button.dataset.dialog ? document.getElementById(button.dataset.dialog) : dialog
+  modal.addEventListener('close', () => {
+    if (document.activeElement !== button) return
+    button.dataset.returned = event.detail ? 'pointer' : 'keyboard'
+    button.addEventListener('blur', () => delete button.dataset.returned, { once: true })
+  }, { once: true })
+})
+
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {

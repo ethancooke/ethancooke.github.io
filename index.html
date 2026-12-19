@@ -75,10 +75,10 @@
       preload.href = 'assets/' + hill + (matchMedia('(max-width: 600px)').matches ? '-960' : '') + '.webp'
       document.head.append(preload)
     </script>
-    <link rel="stylesheet" href="style.css?v=181444b" />
+    <link rel="stylesheet" href="style.css?v=0ce88d2" />
     <noscript>
       <style>
-        #theme, #menu, #audio, .door, [data-project] { display: none; }
+        #theme, #menu, #audio, .door, .workbench, [data-project] { display: none; }
         @media (max-width: 760px) {
           header { position: static; }
           .bar { height: auto; flex-direction: column; padding-top: 12px; }
@@ -87,7 +87,7 @@
         }
       </style>
     </noscript>
-    <script defer src="portfolio.js?v=2b2d4f7"></script>
+    <script defer src="portfolio.js?v=1de0615"></script>
     <script defer src="journey.js?v=6f05ad1"></script>
     <script defer src="garden.js?v=51f5ce3"></script>
   </head>
@@ -200,6 +200,37 @@
             </picture>
           </noscript>
           <div class="lantern"></div>
+          <div class="workbench" role="group" aria-label="Projects on the workbench">
+            <button data-project="0" aria-haspopup="dialog" aria-label="SonarForge, gramophone">
+              <svg aria-hidden="true" viewBox="462 304 62 112" preserveAspectRatio="none">
+                <path d="M482 402v-25l5-3q0-7 10-7h21q14-3-4-12l-9-2
+                  Q481 375 469 358Q461 345 483 325Q502 307 513 317
+                  q5 6 2 20l8 12q16 9 6 21l5 9v23Z" />
+              </svg>
+              <span>SonarForge</span>
+            </button>
+            <button data-project="1" aria-haspopup="dialog" aria-label="SonarVoice, microphone">
+              <svg aria-hidden="true" viewBox="524 304 47 112" preserveAspectRatio="none">
+                <path d="M535 400v-9l10-5v-9q-13-3-10-22l4-15q3-13 18-10
+                  t11 18l-2 15q-1 11-11 14v9l14 5v9q-16 5-34 0Z" />
+              </svg>
+              <span>SonarVoice</span>
+            </button>
+            <button data-project="2" aria-haspopup="dialog" aria-label="GradleLens, microscope">
+              <svg aria-hidden="true" viewBox="571 304 47 112" preserveAspectRatio="none">
+                <path d="M569 401v-11l7-3 4-9-12-3 3-6 7-1 4-8-2-2
+                  18-30 1-6 5-2 10 6-5 8-8 12q25 6 9 19v22l6 4v11Z" />
+              </svg>
+              <span>GradleLens</span>
+            </button>
+            <button data-project="3" aria-haspopup="dialog" aria-label="RecoverD, tape reader">
+              <svg aria-hidden="true" viewBox="618 304 47 112" preserveAspectRatio="none">
+                <path d="M612 411l4-12v-33l9-3a15 15 0 1 1 23-1l9 4v10l14 2
+                  q6 1 3 8h-17v12l-22 6-3 8Z" />
+              </svg>
+              <span>RecoverD</span>
+            </button>
+          </div>
           <button
             class="door"
             aria-label="Knock on the green door"
