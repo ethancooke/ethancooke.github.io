@@ -205,15 +205,120 @@ function selectProject(index) {
     )
   }
 }
-document.querySelectorAll('[data-project]').forEach((button) => {
-  button.onclick = () => selectProject(Number(button.dataset.project))
-})
-dialog.querySelector('.previous').onclick = () => selectProject(selected - 1)
-dialog.querySelector('.next').onclick = () => selectProject(selected + 1)
-dialog.onkeydown = (event) => {
-  if (event.key === 'ArrowRight') selectProject(selected + 1)
-  if (event.key === 'ArrowLeft') selectProject(selected - 1)
+// One history entry per visit to the viewer, even when browsing with the arrows.
+const workshop = document.querySelector('#workshop-dialog')
+const projectLinks = [...document.querySelectorAll('article a[data-project]')]
+const homeTitle = document.title
+
+function openShared(hash) {
+  if (dialog.open) history.replaceState(history.state, '', hash)
+  else history.pushState({ fromPortfolio: true }, '', hash)
+  showShared()
 }
+
+function showShared() {
+  const hash = location.hash
+  const index = projectLinks.findIndex((link) => link.hash === hash)
+  const target = index >= 0 ? dialog : hash === '#workshop' ? workshop : null
+  resetCopy()
+  if (viewer.open) viewer.close()
+  if (dialog.open && target !== dialog) dialog.close()
+  if (workshop.open && target !== workshop) workshop.close()
+  if (!target) {
+    document.title = homeTitle
+    return
+  }
+
+  if (target === dialog) selectProject(index)
+  else {
+    workshop.showModal()
+    workshop.scrollTop = 0
+  }
+  const name = target === dialog ? dialog.querySelector('h3').textContent : 'Workshop'
+  document.title = name + ' · Ethan Cooke'
+}
+
+function closeShared(event) {
+  const modal = event.target
+  const hash = modal === workshop ? '#workshop' : projectLinks[selected].hash
+  // Back or an edited URL may already have navigated away from this dialog.
+  if (modal.open || location.hash !== hash) return
+  resetCopy()
+  document.title = homeTitle
+  if (history.state?.fromPortfolio) {
+    history.back()
+    return
+  }
+
+  // A shared link can be the visitor's first page. Keep them on the portfolio.
+  const section = modal === workshop ? '#home' : '#projects'
+  history.replaceState(null, '', section)
+  const trigger = modal === workshop ? document.querySelector('.door') : projectLinks[selected]
+  trigger.focus({ preventScroll: true })
+  const destination = modal === workshop ? document.querySelector(section) : cards[selected]
+  destination.scrollIntoView({ block: 'center', behavior: 'instant' })
+  trackSection()
+}
+
+function stepProject(amount) {
+  const next = (selected + amount + projectLinks.length) % projectLinks.length
+  openShared(projectLinks[next].hash)
+}
+
+document.querySelectorAll('[data-project]').forEach((trigger) => {
+  trigger.onclick = (event) => {
+    if (trigger.hash && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return
+    event.preventDefault()
+    openShared(projectLinks[Number(trigger.dataset.project)].hash)
+  }
+})
+dialog.querySelector('.previous').onclick = () => stepProject(-1)
+dialog.querySelector('.next').onclick = () => stepProject(1)
+dialog.onkeydown = (event) => {
+  if (event.altKey || event.metaKey || event.ctrlKey || event.target.matches('input')) return
+  if (event.key === 'ArrowRight') stepProject(1)
+  if (event.key === 'ArrowLeft') stepProject(-1)
+}
+
+let copyTimer
+function resetCopy() {
+  clearTimeout(copyTimer)
+  document.querySelector('.manual-link')?.remove()
+  const button = document.querySelector('.copy-link.copied')
+  if (!button) return
+  button.classList.remove('copied')
+  button.querySelector('use').setAttribute('href', '#chain')
+  button.querySelector('span').textContent = 'Copy link'
+}
+document.querySelectorAll('.copy-link').forEach((button) => {
+  const modal = button.closest('dialog')
+  button.onclick = async () => {
+    resetCopy()
+    const hash = location.hash
+    const base = location.protocol === 'file:' ? document.querySelector('[rel="canonical"]').href : location.href
+    const url = new URL(hash, base)
+    url.search = ''
+    try {
+      await navigator.clipboard.writeText(url.href)
+    } catch {
+      if (!modal.open || hash !== location.hash) return
+      const field = document.createElement('input')
+      field.className = 'manual-link'
+      field.readOnly = true
+      field.value = url.href
+      field.setAttribute('aria-label', 'Select and copy this link')
+      modal.querySelector('.project-heading, #inside').after(field)
+      field.select()
+      return
+    }
+    if (!modal.open || hash !== location.hash) return
+    button.classList.add('copied')
+    button.querySelector('use').setAttribute('href', '#check')
+    button.querySelector('span').textContent = 'Copied'
+    copyTimer = setTimeout(resetCopy, 2200)
+  }
+})
+
 const shot = dialog.querySelector('.screenshot')
 const viewer = document.querySelector('#screenshot')
 const viewport = viewer.querySelector('.magnifier')
@@ -250,6 +355,7 @@ compareGarden()
 document.querySelectorAll('[data-dialog]').forEach((button) => {
   button.onclick = () => {
     const target = document.getElementById(button.dataset.dialog)
+    if (target === workshop) return openShared('#workshop')
     target.showModal()
     target.scrollTop = 0
   }
@@ -268,6 +374,11 @@ document.querySelectorAll('dialog').forEach((modal) => {
       modal.close()
   }
 })
+
+dialog.addEventListener('close', closeShared)
+workshop.addEventListener('close', closeShared)
+addEventListener('hashchange', showShared)
+showShared()
 
 // Let the contact link navigate after the modal releases focus and scrolling.
 const chapter = document.querySelector('#chapter')

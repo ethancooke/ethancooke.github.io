@@ -1592,7 +1592,64 @@ dialog::backdrop {
   justify-content: flex-end;
   gap: 22px;
 }
-#workshop .details {
+.project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.copy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-width: 100px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 2em;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 650;
+  transition: background-color 0.2s, color 0.2s;
+}
+.copy-link:hover,
+.copy-link:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+.copy-link.copied {
+  color: var(--text);
+  background: var(--green);
+}
+.manual-link {
+  width: 100%;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin: 4px 0 14px;
+}
+#workshop-dialog .copy-link {
+  margin-right: auto;
+}
+@media (max-width: 384px) {
+  .project-heading .copy-link {
+    min-width: 40px;
+  }
+  .project-heading .copy-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+#workshop-dialog .details {
   padding-top: 0;
 }
 /* Let the screenshot keep its original colours in either theme. */

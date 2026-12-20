@@ -19,6 +19,10 @@ The project viewer in `portfolio.js` loads lossless WebP screenshots on demand. 
 - [GradleLens](https://github.com/ethancooke/GradleLens/blob/main/docs/images/trends-dark.png) → `assets/gradlelens-trends.webp`
 - [RecoverD](https://github.com/ethancooke/RecoverD/blob/main/screenshot.png) → `assets/recoverd.webp`
 
+## Sharing projects
+
+Direct links use the project card's `href` (`#sonarforge`, `#sonarvoice`, `#gradlelens`, `#recoverd`) or `#workshop` for AppleFactory. Keep these fragments stable when changing display names. The arrows replace the current project in browser history so Back returns to the page that opened the viewer. Copy link uses the current host without query parameters, or the canonical site when opened from a file. All fragments share the homepage social card.
+
 ## Link previews and icons
 
 The homepage uses `https://tstr.icu/` for its canonical, Open Graph and profile URLs. If the domain changes, update the absolute URLs in `index.html`, `sitemap.xml` and `robots.txt` along with `CNAME`. Keep the profile metadata in sync with the public social links. The search description and the shorter social description are separate. Keep the Open Graph and X Card descriptions in sync.
