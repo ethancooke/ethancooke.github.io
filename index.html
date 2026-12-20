@@ -75,10 +75,10 @@
       preload.href = 'assets/' + hill + (matchMedia('(max-width: 600px)').matches ? '-960' : '') + '.webp'
       document.head.append(preload)
     </script>
-    <link rel="stylesheet" href="style.css?v=6598ac5" />
+    <link rel="stylesheet" href="style.css?v=8f2f480" />
     <noscript>
       <style>
-        #theme, #menu, #audio, .door, .workbench, [data-project], .making-link { display: none; }
+        #theme, #menu, #audio, .door, .workbench, [data-project], .trail-lantern, .making-link { display: none; }
         @media (max-width: 760px) {
           header { position: static; }
           .bar { height: auto; flex-direction: column; padding-top: 12px; }
@@ -87,7 +87,7 @@
         }
       </style>
     </noscript>
-    <script defer src="portfolio.js?v=974c18f"></script>
+    <script defer src="portfolio.js?v=70d137b"></script>
     <script defer src="journey.js?v=6f05ad1"></script>
     <script defer src="garden.js?v=51f5ce3"></script>
   </head>
@@ -571,6 +571,43 @@
               <span class="map-label"><b>2026</b> Skydance</span>
             </li>
           </ol>
+          <button class="trail-lantern" data-dialog="chapter" aria-haspopup="dialog">
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <defs>
+                <linearGradient id="oak-post">
+                  <stop stop-color="#f8be63" />
+                  <stop offset=".38" stop-color="#b87032" />
+                  <stop offset="1" stop-color="#472d20" />
+                </linearGradient>
+                <radialGradient id="lantern-glass">
+                  <stop stop-color="#ffffea" />
+                  <stop offset=".55" stop-color="#ffe381" />
+                  <stop offset="1" stop-color="#ff9625" />
+                </radialGradient>
+                <radialGradient id="lamplight">
+                  <stop stop-color="#ffdf57" />
+                  <stop offset=".45" stop-color="#ffac27" stop-opacity=".6" />
+                  <stop offset="1" stop-color="#ff8900" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse fill="#45270d" opacity=".35" cx="50" cy="97" rx="29" ry="3" stroke="none" />
+              <path fill="url(#oak-post)" d="m52 94 3-81-2-4 8-6 8 6-3 5-2 81Z" />
+              <path d="M54 13h13M55 19l11 1M54 78l10 1M58 33l-2 37m7-48-2 26" />
+              <path stroke-width="4" d="M60 37Q47 13 32 14Q20 14 23 25M59 17H36M41 17l16 5" />
+              <path stroke="#ebae53" stroke-width="1.5" d="M60 36Q47 12 32 13Q20 13 23 24" />
+              <g class="lantern-body">
+                <circle class="lantern-light" cx="24" cy="52" r="46" fill="url(#lamplight)" stroke="none" />
+                <circle cx="24" cy="27" r="5" stroke-width="3" />
+                <path fill="url(#lantern-glass)" stroke-width="3" d="M7 40h34l-5 26H12Z" />
+                <path fill="url(#oak-post)" d="m4 41 15-10h10l15 10Zm6 24h28l-5 6h-7l-2 4-2-4h-7Z" />
+                <path d="m15 41 3 24m15-24-3 24M24 31l-8 9m8-9 8 9" />
+                <path fill="#fffde2" stroke="none" d="M24 61q-7-1 0-15 8 15 0 15Z" />
+              </g>
+              <path fill="#798045" d="M48 96 35 86l10 3-4-12 13 15 3-8 2 10 15-13-6 13 10-3-5 6Z" />
+              <path fill="#cfac75" d="m29 98 6-6 8 1 4 5Zm21 0 4-4h9l4 4Z" />
+            </svg>
+            <span>Next chapter <svg aria-hidden="true"><use href="#right" /></svg></span>
+          </button>
         </div>
       </section>
     </main>
@@ -623,6 +660,27 @@
         <a href="#home">Back to top <svg aria-hidden="true"><use href="#right" /></svg></a>
       </div>
     </footer>
+
+    <dialog id="chapter" aria-labelledby="chapter-title" aria-describedby="chapter-note">
+      <button class="round close" aria-label="Close note" autofocus>
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <div class="chapter-hills" aria-hidden="true"></div>
+      <div class="chapter-page">
+        <h2 id="chapter-title">
+          <svg aria-hidden="true"><use href="#branch" /></svg>
+          The next chapter
+          <svg aria-hidden="true"><use href="#branch" /></svg>
+        </h2>
+        <p id="chapter-note">
+          I’m looking for my next team. I’d love to build tools that shorten the wait for a green
+          build and make release day feel like any other day.
+        </p>
+        <a class="button primary" href="#contact">
+          Let’s talk <svg aria-hidden="true"><use href="#right" /></svg>
+        </a>
+      </div>
+    </dialog>
 
     <dialog id="making" aria-labelledby="making-title">
       <div class="spread">

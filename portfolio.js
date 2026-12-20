@@ -269,6 +269,10 @@ document.querySelectorAll('dialog').forEach((modal) => {
   }
 })
 
+// Let the contact link navigate after the modal releases focus and scrolling.
+const chapter = document.querySelector('#chapter')
+chapter.querySelector('a').onclick = () => chapter.close()
+
 // A dialog can restore both hover and focus to its opener. Light the artwork
 // only on actual pointer movement or fresh keyboard navigation.
 for (const button of document.querySelectorAll('.scene button')) {
